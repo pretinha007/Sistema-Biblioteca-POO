@@ -21,6 +21,7 @@ Usuario::Usuario(int idUsuario, string nome, string email) {
     this->multaAcumulada = 0.0;
 }
 
+<<<<<<< HEAD
 //Contrutor ItemImprestimo
 ItemEmprestimo::ItemEmprestimo(int idLivro) {
     this->idLivro = idLivro;
@@ -65,6 +66,29 @@ string Emprestimo::getDataDevolucaoPrevista() { return dataDevolucaoPrevista; }
 bool Emprestimo::getAtivo() { return ativo; }
 //---------------------------------------------------------------------------------------------
 
+=======
+//Getters Livros
+string Livro::getAutor(){ return autor; }
+int Livro::getIdentificador(){ return identificador; }
+int Livro::getNumeroPaginas(){ return numeroPaginas; }
+string Livro::getTitulo(){ return titulo; }
+bool Livro::getDisponivel(){ return disponivel; }
+
+//Gets Usuarios
+int Usuario::getIdUsuario() { return idUsuario; }
+string Usuario::getNome() { return nome; }
+string Usuario::getEmail() { return email; }
+double Usuario::getMulta() { return multaAcumulada; }
+
+// Gets emprestimos
+int getIdEmprestimo();
+int getIdUsuario();
+int getIdLivro();
+string getDataInicio();
+string getDataDevolucaoPrevista();
+bool getAtivo();
+
+>>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
 //Setters Livros
 void Livro::setAutor(string autor){
     this->autor = autor;
@@ -80,6 +104,13 @@ void Livro::setNumeroPaginas(int numeroPaginas){
 
 void Livro::setTitulo(string titulo){
     this->titulo = titulo;
+<<<<<<< HEAD
+=======
+}
+
+void Livro::setDisponivel(bool status){
+    this->disponivel = status;
+>>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
 }
 
 void Livro::setDisponivel(bool status){
@@ -158,6 +189,7 @@ void Livro::imprimirLivros(){
     cout << "Número de páginas: "<< numeroPaginas << endl ;
     cout << "Identificador: "<< identificador << endl ;
     cout << "Disponível: " << (disponivel ? "Sim" : "Não") << endl;
+<<<<<<< HEAD
 }
 
 //Imprimir Usuario
@@ -188,4 +220,6 @@ void Emprestimo::imprimirDetalhesEmprestimo() {
         cout << "  - ";
         itens[i].imprimirItemEmprestimo();
     }
+=======
+>>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
 }
