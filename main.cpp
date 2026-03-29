@@ -5,7 +5,7 @@
 using namespace std;
 
 int main() {
-    // 1. Instanciando os livros de forma estática
+    //Instanciando os livros de forma estática
     Livro livro1("A Culpa e das Estrelas", "John Green", "romance jovem", 1, 288);
     Livro livro2("Cidades de Papel", "John Green", "romance jovem", 2, 304);
 
@@ -17,7 +17,7 @@ int main() {
     cout << endl;
     livro2.imprimirLivros();
 
-    // 2. Instanciando os livros de forma dinâmica
+    //Instanciando os livros de forma dinâmica
     Livro* livro3 = new Livro("Sol da Meia-Noite", "Stephenie Meyer", "fantasia e romance", 3, 736);
     Livro* livro4 = new Livro("Jogos Vorazes", "Suzanne Collins", "aventura", 4, 400);
 
@@ -41,7 +41,7 @@ int main() {
     cout << "\n Corrigido: " << livro3->getTitulo() << " - Paginas: " << livro3->getNumeroPaginas() << endl;
 
 
-    // Liberando memória dos objetos dinâmicos
+    // Liberando memória
     delete livro3;
     delete livro4;
 
