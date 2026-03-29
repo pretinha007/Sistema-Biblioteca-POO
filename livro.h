@@ -28,7 +28,7 @@ class Livro{
         void setDisponivel(bool status);
 
         //Impressão
-        void imprimir();
+        void imprimirLivros();
 
     private:
         string titulo, autor;
@@ -42,7 +42,7 @@ class Usuario{
         string nome;
         string email;
         double multaAcumulada;
-        vector<int> idsLivrosEmprestados;
+        vector<int> idLivroEmprestado;
         int limiteLivros = 4;
     
     public:
@@ -96,7 +96,7 @@ class ItemEmprestimo {
         //Sets
         void setDataDevolucaoEfetiva(string data);
         void setMultaAplicada(double valor);
-        void setObservacao(string obs);
+        void setObservacao(string obsItemEmptestimo);
 
         void imprimirItemEmprestimo();
 };
@@ -105,19 +105,18 @@ class Emprestimo {
     private:
         int idEmprestimo;
         int idUsuario;    //quem pegou o livro
-        int idLivro;      //livro que foi pego
+        vector<ItemEmprestimo> itens; // o livro que foi pego
         string dataInicio;
         string dataDevolucaoPrevista;
-        bool ativo;       //diz se o livro ainda está com o usuário
+        bool ativo;    //diz se o livro ainda está com o usuário
 
     public:
         // Construtor
-        Emprestimo(int idEmprestimo, int idUsuario, int idLivro, string dataIncio, string datadev);
+        Emprestimo(int idEmprestimo, int idUsuario, string dataInicio, string dataDevolucao);
 
         // Gets
         int getIdEmprestimo();
         int getIdUsuario();
-        int getIdLivro();
         string getDataInicio();
         string getDataDevolucaoPrevista();
         bool getAtivo();
@@ -129,6 +128,9 @@ class Emprestimo {
         // Métodos
         void finalizarEmprestimo(); 
         void imprimirDetalhesEmprestimp();
+        void adicionarItem(ItemEmprestimo novoItem);
+        void finalizarEmprestimo(); 
+        void imprimirDetalhesEmprestimo();
 };
 
 #endif
