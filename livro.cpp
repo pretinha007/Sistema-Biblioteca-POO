@@ -22,7 +22,7 @@ Usuario::Usuario(int idUsuario, string nome, string email) {
     this->multaAcumulada = 0.0;
 }
 
-//Contrutor ItemImprestimo
+//Construtor ItemImprestimo
 ItemEmprestimo::ItemEmprestimo(int idLivro) {
     this->idLivro = idLivro;
     this->multaAplicada = 0.0;
