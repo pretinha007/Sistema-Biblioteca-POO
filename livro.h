@@ -42,11 +42,7 @@ class Usuario{
         string nome;
         string email;
         double multaAcumulada;
-<<<<<<< HEAD
-        vector<int> idLivroEmprestado;
-=======
-        vector<int> idsLivrosEmprestados;
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
+        vector<int> idlivroemprestado;
         int limiteLivros = 4;
     
     public:
@@ -100,11 +96,7 @@ class ItemEmprestimo {
         //Sets
         void setDataDevolucaoEfetiva(string data);
         void setMultaAplicada(double valor);
-<<<<<<< HEAD
-        void setObservacao(string obsItemEmptestimo);
-=======
         void setObservacao(string obs);
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
 
         void imprimirItemEmprestimo();
 };
@@ -113,33 +105,18 @@ class Emprestimo {
     private:
         int idEmprestimo;
         int idUsuario;    //quem pegou o livro
-<<<<<<< HEAD
         vector<ItemEmprestimo> itens; // o livro que foi pego
-        string dataInicio;
-        string dataDevolucaoPrevista;
-        bool ativo;    //diz se o livro ainda está com o usuário
-
-    public:
-        // Construtor
-        Emprestimo(int idEmprestimo, int idUsuario, string dataInicio, string dataDevolucao);
-=======
-        int idLivro;      //livro que foi pego
         string dataInicio;
         string dataDevolucaoPrevista;
         bool ativo;       //diz se o livro ainda está com o usuário
 
     public:
         // Construtor
-        Emprestimo(int idEmprestimo, int idUsuario, int idLivro, string dataIncio, string datadev);
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
+        Emprestimo(int idEmprestimo, int idUsuario, string dataInicio, string datadev);
 
         // Gets
         int getIdEmprestimo();
         int getIdUsuario();
-<<<<<<< HEAD
-=======
-        int getIdLivro();
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
         string getDataInicio();
         string getDataDevolucaoPrevista();
         bool getAtivo();
@@ -150,13 +127,8 @@ class Emprestimo {
 
         // Métodos
         void finalizarEmprestimo(); 
-        void imprimirDetalhesEmprestimp();
-<<<<<<< HEAD
-        void adicionarItem(ItemEmprestimo novoItem);
-        void finalizarEmprestimo(); 
         void imprimirDetalhesEmprestimo();
-=======
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
+        void adicionarItem(ItemEmprestimo novoItem);
 };
 
 #endif

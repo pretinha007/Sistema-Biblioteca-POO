@@ -1,5 +1,6 @@
 #include <string>
 #include <iostream>
+#include <vector>
 #include "livro.h"
 
 using namespace std;
@@ -21,7 +22,6 @@ Usuario::Usuario(int idUsuario, string nome, string email) {
     this->multaAcumulada = 0.0;
 }
 
-<<<<<<< HEAD
 //Contrutor ItemImprestimo
 ItemEmprestimo::ItemEmprestimo(int idLivro) {
     this->idLivro = idLivro;
@@ -30,11 +30,11 @@ ItemEmprestimo::ItemEmprestimo(int idLivro) {
 }
 
 //Construtor Emprestimo
-Emprestimo::Emprestimo(int idEmprestimo, int idUsuario, string dataInicio, string dataDevolucao) {
+Emprestimo::Emprestimo(int idEmprestimo, int idUsuario, string dataInicio, string datadev) {
     this->idEmprestimo = idEmprestimo;
     this->idUsuario = idUsuario;
     this->dataInicio = dataInicio;
-    this->dataDevolucaoPrevista = dataDevolucao;
+    this->dataDevolucaoPrevista = datadev;
     this->ativo = true;
 }
 //----------------------------------------------------------------------------------------------
@@ -66,36 +66,13 @@ string Emprestimo::getDataDevolucaoPrevista() { return dataDevolucaoPrevista; }
 bool Emprestimo::getAtivo() { return ativo; }
 //---------------------------------------------------------------------------------------------
 
-=======
-//Getters Livros
-string Livro::getAutor(){ return autor; }
-int Livro::getIdentificador(){ return identificador; }
-int Livro::getNumeroPaginas(){ return numeroPaginas; }
-string Livro::getTitulo(){ return titulo; }
-bool Livro::getDisponivel(){ return disponivel; }
-
-//Gets Usuarios
-int Usuario::getIdUsuario() { return idUsuario; }
-string Usuario::getNome() { return nome; }
-string Usuario::getEmail() { return email; }
-double Usuario::getMulta() { return multaAcumulada; }
-
-// Gets emprestimos
-int getIdEmprestimo();
-int getIdUsuario();
-int getIdLivro();
-string getDataInicio();
-string getDataDevolucaoPrevista();
-bool getAtivo();
-
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
 //Setters Livros
 void Livro::setAutor(string autor){
     this->autor = autor;
 }
 
 void Livro::setIdentificador(int idLivro){
-    this->identificador = identificador;
+    this->identificador = idLivro;
 }
 
 void Livro::setNumeroPaginas(int numeroPaginas){
@@ -104,13 +81,6 @@ void Livro::setNumeroPaginas(int numeroPaginas){
 
 void Livro::setTitulo(string titulo){
     this->titulo = titulo;
-<<<<<<< HEAD
-=======
-}
-
-void Livro::setDisponivel(bool status){
-    this->disponivel = status;
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
 }
 
 void Livro::setDisponivel(bool status){
@@ -134,36 +104,26 @@ void Emprestimo::setAtivo(bool status) { this->ativo = status; }
 //-------------------------------------------------------------------------------------------
 
 //Metodos Usuario
-// Verifica se tem multa
 bool Usuario::temPendencias() {
-    if (multaAcumulada > 0) {
-        return true;
-    } else {
-        return false;
-    }
+    if (multaAcumulada > 0) return true;
+    else return false;
 }
 
-// Verifica se pode pegar (limite de 4 livros e sem multa)
 bool Usuario::podePegarLivro() {
-    if (idLivroEmprestado.size() < 4 && multaAcumulada == 0) {
-        return true;
-    } else {
-        return false;
-    }
+    if (idlivroemprestado.size() < 4 && multaAcumulada == 0) return true;
+    else return false;
 }
 
 void Usuario::adicionarLivro(int idLivro) {
     if (podePegarLivro()) {
-        idLivroEmprestado.push_back(idLivro); // Adiciona o ID na lista
+        idlivroemprestado.push_back(idLivro);
     }
 }
 
 void Usuario::removerLivro(int idLivro) {
-    // Procura o livro na lista usando um FOR simples
-    for (int i = 0; i < idLivroEmprestado.size(); i++) {
-        if (idLivroEmprestado[i] == idLivro) {
-            // Se achou, remove da posição i
-            idLivroEmprestado.erase(idLivroEmprestado.begin() + i);
+    for (int i = 0; i < idlivroemprestado.size(); i++) {
+        if (idlivroemprestado[i] == idLivro) {
+            idlivroemprestado.erase(idlivroemprestado.begin() + i);
             return; 
         }
     }
@@ -177,9 +137,15 @@ void Usuario::pagarMulta(double valor) {
     multaAcumulada = multaAcumulada - valor;
 }
 
+void Usuario::registrarEmprestimo(int idLivro) { adicionarLivro(idLivro); }
+void Usuario::registrarDevolucao(int idLivro) { removerLivro(idLivro); }
 
 //Metodos Emprestimo
 void Emprestimo::finalizarEmprestimo() { this->ativo = false; }
+void Emprestimo::adicionarItem(ItemEmprestimo novoItem) {
+    itens.push_back(novoItem);
+}
+
 //--------------------------------------------------------------------------------------------------------
 
 //Imprimir livros
@@ -189,7 +155,6 @@ void Livro::imprimirLivros(){
     cout << "Número de páginas: "<< numeroPaginas << endl ;
     cout << "Identificador: "<< identificador << endl ;
     cout << "Disponível: " << (disponivel ? "Sim" : "Não") << endl;
-<<<<<<< HEAD
 }
 
 //Imprimir Usuario
@@ -198,7 +163,7 @@ void Usuario::exibirRelatorio() {
     cout << "ID Usuário: " << idUsuario << endl;
     cout << "E-mail: " << email << endl;
     cout << "Multa Acumulada: " << multaAcumulada << endl;
-    cout << "Livros Emprestados: " << idLivroEmprestado.size() << endl;
+    cout << "Livros Emprestados: " << idlivroemprestado.size() << endl;
 }
 
 //Imprimir ItemEmprestimo
@@ -214,12 +179,11 @@ void Emprestimo::imprimirDetalhesEmprestimo() {
     cout << "ID Empréstimo: " << idEmprestimo << endl;
     cout << "ID Usuário: " << idUsuario << endl;
     cout << "Data Início: " << dataInicio << endl;
+    cout << "Devolução Prevista: " << dataDevolucaoPrevista << endl;
     cout << "Status: " << (ativo ? "Ativo" : "Finalizado") << endl;
-    cout << "Itens do Empréstimo:" << endl;
-    for (int i = 0; i < itens.size(); i++) {
+    cout << "Itens do Emprestimo:" << endl;
+    for(int i = 0; i < itens.size(); i++) {
         cout << "  - ";
         itens[i].imprimirItemEmprestimo();
     }
-=======
->>>>>>> 440bdbc5a009309e77a03c046ebfd18b2911cbe5
 }
