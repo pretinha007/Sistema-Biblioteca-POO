@@ -16,7 +16,7 @@ Livro::Livro(string titulo, string autor, string genero, int identificador, int 
     this->ativo = true;
 }
 
-//Getters Livros
+//Gets
 string Livro::getAutor() { return autor; }
 string Livro::getGenero() { return genero; }
 int Livro::getIdentificador() { return identificador; }
@@ -25,7 +25,7 @@ string Livro::getTitulo() { return titulo; }
 bool Livro::getDisponivel() { return disponivel; }
 bool Livro::getAtivo() { return ativo; }
 
-//Setters Livros
+//Sets
 void Livro::setAutor(string autor) { this->autor = autor; }
 void Livro::setGenero(string genero) { this->genero = genero; }
 void Livro::setIdentificador(int idLivro) { this->identificador = idLivro; }
@@ -34,7 +34,7 @@ void Livro::setTitulo(string titulo) { this->titulo = titulo; }
 void Livro::setDisponivel(bool status) { this->disponivel = status; }
 void Livro::setAtivo(bool status) { this->ativo = status; }
 
-//Imprimir livros
+//Imprimir
 void Livro::imprimirLivros() {
     if (ativo) {
         cout << "Título: " << titulo << endl;

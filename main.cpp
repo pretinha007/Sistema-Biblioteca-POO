@@ -37,9 +37,6 @@ int main() {
     // Verificando a exclusão
     livro2.imprimirLivros();
 
-    livro3->setNumeroPaginas(736); // consertando o numero de paginas
-    cout << "\n Corrigido: " << livro3->getTitulo() << " - Paginas: " << livro3->getNumeroPaginas() << endl;
-
 
     // Liberando memória
     delete livro3;
