@@ -2,17 +2,19 @@
 #define LIVRO_H
 #include <string>
 #include <iostream>
+#include "Autor.h"
+#include "Editora.h"
 
 using namespace std;
 
 class Livro {
 public:
     //Construtor
-    Livro(string titulo, string autor, string genero, int identificador, int numeroPaginas);
+    Livro(string titulo, Autor autor, string genero, int identificador, int numeroPaginas);
 
     // Getters
     string getTitulo();
-    string getAutor();
+    Autor getAutor();
     string getGenero();
     int getIdentificador();
     int getNumeroPaginas();
@@ -21,7 +23,7 @@ public:
 
     // Setters
     void setTitulo(string titulo);
-    void setAutor(string autor);
+    void setAutor(Autor autor);
     void setGenero(string genero);
     void setIdentificador(int idLivro);
     void setNumeroPaginas(int numeroPaginas);
@@ -32,8 +34,10 @@ public:
     void imprimirLivros();
 
 private:
-    string titulo, autor, genero;
-    int identificador, numeroPaginas;
+    string titulo, genero;
+    int identificador, numeroPaginas, edicao, anoPublicado, qntExemplar, nroDiasPermitidos;
+    Editora Editora;
+    Autor autor;
     bool disponivel;
     bool ativo;
 };
