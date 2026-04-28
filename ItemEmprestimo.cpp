@@ -1,30 +1,25 @@
+#include "itemEmprestimo.h"
 #include <iostream>
-#include <string>
-#include <vector>
-#include "ItemEmprestimo.h"
+using namespace std;
 
-//Contrutor ItemImprestimo
-ItemEmprestimo::ItemEmprestimo(int idLivro) {
-    this->idLivro = idLivro;
-    this->multaAplicada = 0.0;
-    this->dataDevolucaoEfetiva = "Pendente";
+ItemEmprestimo::ItemEmprestimo(int dataParaDevolucao, int dataQueFoiDevolvido) : dataParaDevolucao(dataParaDevolucao), dataQueFoiDevolvido(dataQueFoiDevolvido){}
+
+int ItemEmprestimo::getDataParaDevolucao() const{
+    return dataParaDevolucao;
 }
 
-//Gets ItemEmprestimo
-int ItemEmprestimo::getIdLivro() { return idLivro; }
-string ItemEmprestimo::getDataDevolucaoEfetiva() { return dataDevolucaoEfetiva; }
-double ItemEmprestimo::getMultaAplicada() { return multaAplicada; }
-string ItemEmprestimo::getObservacao() { return observacao; }
+int ItemEmprestimo::getDataQueFoiDevolvido() const{
+    return dataQueFoiDevolvido;
+}
 
-//Sets itemEmprestimo
-void ItemEmprestimo::setDataDevolucaoEfetiva(string data) { this->dataDevolucaoEfetiva = data; }
-void ItemEmprestimo::setMultaAplicada(double valor) { this->multaAplicada = valor; }
-void ItemEmprestimo::setObservacao(string obs) { this->observacao = obs; }
+void ItemEmprestimo::setDataParaDevolucao(const int dataParaDevolucao){
+    this->dataParaDevolucao = dataParaDevolucao;
+}
 
-//Imprimir ItemEmprestimo
-void ItemEmprestimo::imprimirItemEmprestimo() {
-    cout << "ID Livro do Item: " << idLivro << endl;
-    cout << "Data Devolução Real: " << dataDevolucaoEfetiva << endl;
-    cout << "Multa do Item: " << multaAplicada << endl;
-    cout << "Observação: " << observacao << endl;
+void ItemEmprestimo::setDataQueFoiDevolvido(const int dataQueFoiDevolvido){
+    this->dataQueFoiDevolvido = dataQueFoiDevolvido;
+}
+
+void ItemEmprestimo::exibe() const{
+    cout << "Data para Devolucao: " << dataParaDevolucao << "\nData que Foi Devolvido: " << dataQueFoiDevolvido << endl;
 }

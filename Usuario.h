@@ -1,50 +1,27 @@
 #ifndef USUARIO_H
 #define USUARIO_H
-
 #include <string>
-#include <vector>
-#include <iostream>
-
+#include "StatusEmprestimo.h"
 using namespace std;
 
-class Usuario {
-public:
-    //Construtor
-    Usuario(int idUsuario, string nome, string email);
+class Usuario{
+    public:
+        Usuario(int codigo, string nome, StatusUsuario status);
 
-    // Gets
-    int getIdUsuario();
-    string getNome();
-    string getEmail();
-    double getMulta();
+        int getCodigo() const;
+        string getNome() const;
+        StatusUsuario getStatus() const;
 
-    // Sets
-    void setNome(string nome);
-    void setEmail(string email);
-    void setMulta(double multa);
+        void setCodigo(const int codigo);
+        void setNome(const string nome);
+        void setStatus(const StatusUsuario status);
 
-    //metodos verificação
-    bool temPendencias();
-    void registrarEmprestimo(int idLivro);
-    void registrarDevolucao(int idLivro);
+        void exibe() const;
 
-    // Metodo para financeiro
-    void aplicarMulta(double valor);
-    void pagarMulta(double valor);
-
-    // Exibição e Controle
-    void exibirRelatorio();
-    void adicionarLivro(int idLivro);
-    void removerLivro(int idLivro);
-    bool podePegarLivro();
-
-private:
-    int idUsuario;
-    string nome;
-    string email;
-    double multaAcumulada;
-    vector<int> idlivroemprestado;
-    int limiteLivros = 4;
+    private:
+        int codigo;
+        string nome;
+        StatusUsuario status;
 };
 
 #endif

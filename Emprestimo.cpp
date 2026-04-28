@@ -1,42 +1,41 @@
+#include "emprestimo.h"
 #include <iostream>
-#include <string>
-#include <vector>
-#include "Emprestimo.h"
+using namespace std;
 
-//Construtor Emprestimo
-Emprestimo::Emprestimo(int idEmprestimo, int idUsuario, string dataInicio, string datadev) {
-    this->idEmprestimo = idEmprestimo;
-    this->idUsuario = idUsuario;
-    this->dataInicio = dataInicio;
-    this->dataDevolucaoPrevista = datadev;
-    this->ativo = true;
+Emprestimo::Emprestimo(int dataDeRetirada, int dataPrevistaDevolucao, int dataDevolucao, int status) : dataDeRetirada(dataDeRetirada), dataPrevistaDevolucao(dataPrevistaDevolucao), dataDevolucao(dataDevolucao), status(status){}
+
+int Emprestimo::getDataDeRetirada() const{
+    return dataDeRetirada;
 }
 
-// Gets emprestimos
-int Emprestimo::getIdEmprestimo() { return idEmprestimo; }
-int Emprestimo::getIdUsuario() { return idUsuario; }
-string Emprestimo::getDataInicio() { return dataInicio; }
-string Emprestimo::getDataDevolucaoPrevista() { return dataDevolucaoPrevista; }
-bool Emprestimo::getAtivo() { return ativo; }
+int Emprestimo::getDataPrevistaDevolucao() const{
+    return dataPrevistaDevolucao;
+}
 
-//Sets Emprestimo
-void Emprestimo::setDataDevolucaoPrevista(string novaDataDevolucao) { this->dataDevolucaoPrevista = novaDataDevolucao; }
-void Emprestimo::setAtivo(bool status) { this->ativo = status; }
+int Emprestimo::getDataDevolucao() const{
+    return dataDevolucao;
+}
 
-//Metodos Emprestimo
-void Emprestimo::finalizarEmprestimo() { this->ativo = false; }
-void Emprestimo::adicionarItem(ItemEmprestimo novoItem) { itens.push_back(novoItem); }
+int Emprestimo::getStatus() const{
+    return status;
+}
 
-//Imprimir Emprestimo
-void Emprestimo::imprimirDetalhesEmprestimo() {
-    cout << "ID Empréstimo: " << idEmprestimo << endl;
-    cout << "ID Usuário: " << idUsuario << endl;
-    cout << "Data Início: " << dataInicio << endl;
-    cout << "Devolução Prevista: " << dataDevolucaoPrevista << endl;
-    cout << "Status: " << (ativo ? "Ativo" : "Finalizado") << endl;
-    cout << "Itens do Emprestimo:" << endl;
-    for (int i = 0; i < itens.size(); i++) {
-        cout << "  - ";
-        itens[i].imprimirItemEmprestimo();
-    }
+void Emprestimo::setDataDeRetirada(const int dataDeRetirada){
+    this->dataDeRetirada = dataDeRetirada;
+}
+
+void Emprestimo::setDataPrevistaDevolucao(const int dataPrevistaDevolucao){
+    this->dataPrevistaDevolucao = dataPrevistaDevolucao;
+}
+
+void Emprestimo::setDataDevolucao(const int dataDevolucao){
+    this->dataDevolucao = dataDevolucao;
+}
+
+void Emprestimo::setStatus(const int status){
+    this->status = status;
+}
+
+void Emprestimo::exibe() const{
+    cout << "Data de Retirada: " << dataDeRetirada << "\nData Prevista Devolucao: " << dataPrevistaDevolucao << "\nData Devolucao: " << dataDevolucao << "\nStatus: " << status << endl;
 }

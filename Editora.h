@@ -2,31 +2,31 @@
 #define EDITORA_H
 #include <string>
 #include <iostream>
-#include "Endereco.h"
-
+#include "endereco.h"
 using namespace std;
 
-class Editora{
-private:
-    int codigo;
-    string nome;
-    Endereco endereco;
+class Editora {
+    public:
+        //Construtor
+        Editora(int codigo, string nome, Endereco& endereco);
 
-public:
-    Editora();
-    Editora(int codigo, string nome, Endereco endereco);
+        //Getters
+        int getCodigo() const;
+        string getNome() const;
+        Endereco getEndereco() const;
 
-    //Gets
-    int getCodigo();
-    string getNome();
-    Endereco getEndereco();
+        //Setters
+        void setCodigo(const int codigo);
+        void setNome(const string nome);
+        void setEndereco(const Endereco& endereco);
 
-    //Sets
-    void setCodigo(int codigo);
-    void setNome(string nome);
-    void setEndereco(Endereco endereco);
-
-    void imprimirEditora();
+        //Exibir
+        void exibe() const;
+    
+    private:
+        int codigo;
+        string nome;
+        Endereco endereco;
 };
 
 #endif

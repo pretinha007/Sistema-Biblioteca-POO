@@ -1,39 +1,58 @@
-#include "Endereco.h"
+#include "endereco.h"
+#include <string>
+#include <iostream>
+using namespace std;
 
-Endereco::Endereco(){
-    rua = "";
-    bairro = "";
-    cidade = "";
-    estado = "";
-    numero = 0;
-    cep = 0;
+Endereco::Endereco(string rua, int numero, string bairro, string cidade, string estado, string cep) : rua(rua), numero(numero), bairro(bairro), cidade(cidade), estado(estado), cep(cep) {}
+
+string Endereco::getRua() const{
+    return rua;
 }
 
-Endereco::Endereco(string rua, string bairro, string cidade, string estado, int numero, int cep){
+int Endereco::getNumero() const{
+    return numero;
+}
+
+string Endereco::getBairro() const{
+    return bairro;
+}
+
+string Endereco::getCidade() const{
+    return cidade;
+}
+
+string Endereco::getEstado() const{
+    return estado;
+}
+
+string Endereco::getCep() const{
+    return cep;
+}
+
+void Endereco::setRua(const string rua){
     this->rua = rua;
-    this->bairro = bairro;
-    this->cidade = cidade;
-    this->estado = estado;
+}
+
+void Endereco::setNumero(const int numero){
     this->numero = numero;
+}
+
+void Endereco::setBairro(const string bairro){
+    this->bairro = bairro;
+}
+
+void Endereco::setCidade(const string cidade){
+    this->cidade = cidade;
+}
+
+void Endereco::setEstado(const string estado){
+    this->estado = estado;
+}
+
+void Endereco::setCep(const string cep){
     this->cep = cep;
 }
 
-//gets
-string Endereco::getRua(){ return rua; }
-string Endereco::getBairro(){ return bairro; }
-string Endereco::getCidade(){ return cidade; }
-string Endereco::getEstado(){ return estado; }
-int Endereco::getNumero(){ return numero; }
-int Endereco::getCep(){ return cep; }
-
-//sets
-void Endereco::setRua(string rua){ this->rua = rua; }
-void Endereco::setBairro(string bairro){ this->bairro = bairro; }
-void Endereco::setCidade(string cidade){ this->cidade = cidade; }
-void Endereco::setEstado(string estado){ this->estado = estado; }
-void Endereco::setNumero(int numero){ this->numero = numero; }
-void Endereco::setCep(int cep){ this->cep = cep; }
-
-void Endereco::imprimirEndereco(){
-    cout << cidade << " - " << estado << endl;
+void Endereco::exibe() const{
+    cout << "Rua: " << rua << "\nNumero: " << numero << "\nBairro: " << bairro << "\nCidade: " << cidade << "\nEstado: " << estado << "\nCep: " << cep << endl;
 }

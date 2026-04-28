@@ -1,34 +1,22 @@
 #ifndef ITEMEMPRESTIMO_H
 #define ITEMEMPRESTIMO_H
-
-#include <string>
-#include <iostream>
-
 using namespace std;
 
-class ItemEmprestimo {
-public:
-    //Construtor
-    ItemEmprestimo(int idLivro);
+class ItemEmprestimo{
+    public:
+        ItemEmprestimo(int dataParaDevolucao, int dataQueFoiDevolvido);
 
-    //Gets
-    int getIdLivro();
-    string getDataDevolucaoEfetiva();
-    double getMultaAplicada();
-    string getObservacao();
+        int getDataParaDevolucao() const;
+        int getDataQueFoiDevolvido() const;
 
-    //Sets
-    void setDataDevolucaoEfetiva(string data);
-    void setMultaAplicada(double valor);
-    void setObservacao(string obs);
+        void setDataParaDevolucao(const int dataParaDevolucao);
+        void setDataQueFoiDevolvido(const int dataQueFoiDevolvido);
 
-    void imprimirItemEmprestimo();
+        void exibe() const;
 
-private:
-    int idLivro;
-    string dataDevolucaoEfetiva;
-    double multaAplicada;
-    string observacao;
+    private:
+        int dataParaDevolucao;
+        int dataQueFoiDevolvido;
 };
 
 #endif

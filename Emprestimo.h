@@ -1,41 +1,28 @@
 #ifndef EMPRESTIMO_H
 #define EMPRESTIMO_H
-
-#include <string>
-#include <vector>
-#include <iostream>
-#include "ItemEmprestimo.h"
-
 using namespace std;
 
-class Emprestimo {
-public:
-    // Construtor
-    Emprestimo(int idEmprestimo, int idUsuario, string dataInicio, string datadev);
+class Emprestimo{
+    public:
+        Emprestimo(int dataDeRetirada, int dataPrevistaDevolucao, int dataDevolucao, int status);
 
-    // Gets
-    int getIdEmprestimo();
-    int getIdUsuario();
-    string getDataInicio();
-    string getDataDevolucaoPrevista();
-    bool getAtivo();
+        int getDataDeRetirada() const;
+        int getDataPrevistaDevolucao() const;
+        int getDataDevolucao() const;
+        int getStatus() const;
 
-    // Sets
-    void setDataDevolucaoPrevista(string novaDataDevolucao);
-    void setAtivo(bool status);
+        void setDataDeRetirada(const int dataDeRetirada);
+        void setDataPrevistaDevolucao(const int dataPrevistaDevolucao);
+        void setDataDevolucao(const int dataDevolucao);
+        void setStatus(const int status);
 
-    // Métodos
-    void finalizarEmprestimo();
-    void imprimirDetalhesEmprestimo();
-    void adicionarItem(ItemEmprestimo novoItem);
+        void exibe() const;
 
-private:
-    int idEmprestimo;
-    int idUsuario;
-    vector<ItemEmprestimo> itens;
-    string dataInicio;
-    string dataDevolucaoPrevista;
-    bool ativo;
+    private:
+        int dataDeRetirada;
+        int dataPrevistaDevolucao;
+        int dataDevolucao;
+        int status;
 };
 
 #endif

@@ -1,15 +1,24 @@
 #ifndef EXEMPLARLIVRO_H
 #define EXEMPLARLIVRO_H
-
 #include <string>
-#include <iostream>
-
 using namespace std;
+#include "statusemprestimo.h"
 
 class ExemplarLivro{
-private:
-    int codigoExemplar;
+    public:
+        ExemplarLivro(int nroDoExemplar, StatusEmprestimo status);
 
-public:
-};
-#endif;
+        int getNroDoExemplar() const;
+        StatusEmprestimo getStatus() const;
+
+        void setNroDoExemplar(const int nroDoExemplar);
+        void setStatus(const StatusEmprestimo status);
+
+        void exibe() const;
+
+    private:
+        int nroDoExemplar;
+        StatusEmprestimo status;
+    };
+
+#endif

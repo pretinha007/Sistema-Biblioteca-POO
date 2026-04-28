@@ -1,45 +1,62 @@
 #ifndef LIVRO_H
 #define LIVRO_H
-#include <string>
-#include <iostream>
-#include "Autor.h"
-#include "Editora.h"
 
+#include <vector>
+#include <string>
+#include "Editora.h"
+#include "Autor.h"
+#include "ExemplarLivro.h"
 using namespace std;
 
-class Livro {
-public:
-    //Construtor
-    Livro(string titulo, Autor autor, string genero, int identificador, int numeroPaginas);
+class Livro{
+    public:
+        Livro(int codigo, string titulo, int edicao, float preco, Editora& editora, int anoPublicacao, int quantidadeDeExemplares, int nroDiasPermitidoEmprestimo, vector<Autor>& autores, int statusAgora, int statusFuturo, int nroPaginas);
 
-    // Getters
-    string getTitulo();
-    Autor getAutor();
-    string getGenero();
-    int getIdentificador();
-    int getNumeroPaginas();
-    bool getDisponivel();
-    bool getAtivo();
+        int getCodigo() const;
+        string getTitulo() const;
+        int getEdicao() const;
+        float getPreco() const;
+        Editora getEditora() const;
+        int getAnoPublicacao() const;
+        int getQuantidadeDeExemplares() const;
+        int getNroDiasPermitidoEmprestimo() const;
+        vector<Autor> getAutores() const;
+        int getStatusAgora() const;
+        int getStatusFuturo() const;
+        int getNroPaginas() const;
 
-    // Setters
-    void setTitulo(string titulo);
-    void setAutor(Autor autor);
-    void setGenero(string genero);
-    void setIdentificador(int idLivro);
-    void setNumeroPaginas(int numeroPaginas);
-    void setDisponivel(bool status);
-    void setAtivo(bool status);
+        void setCodigo(const int codigo);
+        void setTitulo(const string titulo);
+        void setEdicao(const int edicao);
+        void setPreco(const float preco);
+        void setEditora(const Editora& editora);
+        void setAnoPublicacao(const int anoPublicacao);
+        void setQuantidadeDeExemplares(const int quantidadeDeExemplares);
+        void setNroDiasPermitidoEmprestimo(const int nroDiasPermitidoEmprestimo);
+        void setAutores(const vector<Autor>& autores);
+        void setStatusAgora(const int statusAgora);
+        void setStatusFuturo(const int statusFuturo);
+        void setNroPaginas(const int nroPaginas);
 
-    // Impressão
-    void imprimirLivros();
+        bool estaDisponivel();
+        void criarExemplares(int numero);
+        ExemplarLivro getExemplarDisponivel();
 
-private:
-    string titulo, genero;
-    int identificador, numeroPaginas, edicao, anoPublicado, qntExemplar, nroDiasPermitidos;
-    Editora Editora;
-    Autor autor;
-    bool disponivel;
-    bool ativo;
+        void exibe() const;
+
+    private:
+        int codigo;
+        string titulo;
+        int edicao;
+        float preco;
+        Editora editora;
+        int anoPublicacao;
+        int quantidadeDeExemplares;
+        int nroDiasPermitidoEmprestimo;
+        vector<Autor> autores;
+        int statusAgora;
+        int statusFuturo;
+        int nroPaginas;
 };
 
 #endif

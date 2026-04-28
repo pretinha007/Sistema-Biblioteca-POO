@@ -1,27 +1,23 @@
-#include <iostream>
 #ifndef AUTOR_H
-#define AUTOR_h
-
+#define AUTOR_H
+#include <string>
 using namespace std;
 
 class Autor{
-private:
-    string nomeAutor;
-    int codigoAutor;
+    public:
+        Autor(int codigo, string nome);
 
+        int getCodigo() const;
+        string getNome() const;
 
-public:
-    Autor();
-    Autor(string nomeAutor, int codigoAutor);
+        void setCodigo(const int codigo);
+        void setNome(const string nome);
 
-    //gets
-    string getNomeAutor();
-    int getCodigoAutor();
+        void exibe() const;
 
-    //sets
-    void setNomeAutor(string nomeAutor);
-    void setCodigoAutor(int codigoAutor);
-
-    void imprimirAutor();
+    private:
+        int codigo;
+        string nome;
 };
+
 #endif

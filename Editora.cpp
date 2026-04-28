@@ -1,27 +1,40 @@
-#include "Editora.h"
+#include <string>
+#include <iostream>
+#include "editora.h"
+#include "endereco.h"
+using namespace std;
 
-Editora::Editora(){
-    codigo = 0;
-    nome = "";
+Endereco::Endereco(string rua, int numero, string bairro, string cidade, string estado, string cep) : rua(rua), numero(numero), bairro (bairro), cidade(cidade), estado(estado), cep(cep) {
 }
 
-Editora::Editora(int codigo, string nome, Endereco endereco){
+//Getters
+int Editora::getCodigo() const{
+    return this->codigo;
+}
+
+string Editora::getNome() const{
+    return this->nome;
+}
+
+Endereco Editora::getEndereco() const{
+    return this->endereco;
+}
+
+//Setters
+void Editora::setCodigo(const int codigo){
     this->codigo = codigo;
+}
+
+void Editora::setNome(const string nome){
     this->nome = nome;
+}
+
+void Editora::setEndereco(const Endereco& endereco){
     this->endereco = endereco;
 }
 
-//gets
-int Editora::getCodigo(){ return codigo; }
-string Editora::getNome(){ return nome; }
-Endereco Editora::getEndereco(){ return endereco; }
-
-//sets
-void Editora::setCodigo(int codigo){ this->codigo = codigo; }
-void Editora::setNome(string nome){ this->nome = nome; }
-void Editora::setEndereco(Endereco endereco){ this->endereco = endereco; }
-
-void Editora::imprimirEditora(){
-    cout << nome << endl;
-    endereco.imprimirEndereco();
+//Exibe
+void Editora::exibe() const {
+    cout << "Codigo: " << codigo << "\nNome: " << nome << "\nEndereco: ";
+    endereco.exibe();
 }

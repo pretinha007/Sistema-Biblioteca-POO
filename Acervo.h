@@ -1,25 +1,25 @@
 #ifndef ACERVO_H
 #define ACERVO_H
-#include <Livro.h>
-#include <string>
-#include <iostream>
-#include <vector>
-
-using namespace std;
+#include "livro.h"
+using std::string;
+using std::vector;
 
 class Acervo{
-private:
-    vector<Livro> livro;
+    public:
+        Acervo(vector<Livro>& acervo);
 
-public:
-    Acervo();
-    Acervo(Livro Livro);
-    void adicionarLivro(Livro livro);
-    void removerDoAcervo(Livro livro);
-    void listarTodososLivros();
-    void listarLivrosDisponiveis ();
-    void listarLivrosIndisponiveis();
+        vector<Livro> getAcervo() const;
 
-    Livro getLivro();
+        void setAcervo(const vector<Livro>& acervo);
+        void acrescentarLivro(Livro& livro);
+        void removerDoAcervo(Livro& livro);
+        void listarTodos();
+        void listarLivrosDisponiveis();
+        void listarLivrosIndisponiveis();
+        void exibe() const;
+
+    private:
+        vector<Livro> acervo;
 };
-#endif;
+
+#endif
