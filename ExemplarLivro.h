@@ -2,7 +2,7 @@
 #define EXEMPLARLIVRO_H
 #include <string>
 using namespace std;
-#include "statusemprestimo.h"
+#include "StatusEmprestimo.h"
 
 class ExemplarLivro{
     public:

@@ -2,34 +2,38 @@
 #include <iostream>
 using namespace std;
 
-Livro::Livro(int codigo, string titulo, int edicao, float preco, Editora& editora, int anoPublicacao, int quantidadeDeExemplares, int nroDiasPermitidoEmprestimo, vector<Autor>& autores, int statusAgora, int statusFuturo, int nroPaginas) : codigo(codigo), titulo(titulo), edicao(edicao), preco(preco), editora(editora), anoPublicacao(anoPublicacao), quantidadeDeExemplares(quantidadeDeExemplares), nroDiasPermitidoEmprestimo(nroDiasPermitidoEmprestimo), autores(autores), statusAgora(statusAgora), statusFuturo(statusFuturo), nroPaginas(nroPaginas){}
+Livro::Livro(int codigo, string titulo, int edicao, float preco, Editora& editora, int anoPublicacao, int quantidadeDeExemplares, int nroDiasPermitidoEmprestimo, vector<Autor>& autores, int statusAgora, int statusFuturo, int nroPaginas) : codigo(codigo), titulo(titulo), edicao(edicao), preco(preco), editora(editora), anoPublicacao(anoPublicacao), quantidadeDeExemplares(quantidadeDeExemplares), nroDiasPermitidoEmprestimo(nroDiasPermitidoEmprestimo), autores(autores), statusAgora(statusAgora), statusFuturo(statusFuturo), nroPaginas(nroPaginas) {
+    int inicial = quantidadeDeExemplares;
+    quantidadeDeExemplares = 0;
+    criarExemplares(inicial);
+}
 
 int Livro::getCodigo() const{
     return codigo;
 }
 
-string Livro::getTitulo() const{
-    return titulo;
-}
+string Livro::getTitulo() const{ return titulo; }
 
-int Livro::getEdicao() const{
-    return edicao;
-}
+int Livro::getEdicao() const{ return edicao; }
 
-float Livro::getPreco() const{
-    return preco;
-}
+float Livro::getPreco() const{ return preco; }
 
-Editora Livro::getEditora() const{
-    return editora;
-}
+Editora Livro::getEditora() const{ return editora; }
 
-int Livro::getAnoPublicacao() const{
-    return anoPublicacao;
-}
+int Livro::getAnoPublicacao() const{ return anoPublicacao; }
 
 int Livro::getQuantidadeDeExemplares() const{
-    return quantidadeDeExemplares;
+    return static_cast<int>(exemplares.size());
+}
+
+int Livro::getQuantidadeDeExemplaresDisponiveis() const{
+    int count = 0;
+    for (int i = 0; i < exemplares.size(); i++){
+        if (exemplares[i].getStatus() == StatusEmprestimo::DISPONIVEL){
+            count++;
+        }
+    }
+    return count;
 }
 
 int Livro::getNroDiasPermitidoEmprestimo() const{
@@ -77,7 +81,9 @@ void Livro::setAnoPublicacao(const int anoPublicacao){
 }
 
 void Livro::setQuantidadeDeExemplares(const int quantidadeDeExemplares){
-    this->quantidadeDeExemplares = quantidadeDeExemplares;
+    if (quantidadeDeExemplares > getQuantidadeDeExemplares()){
+        criarExemplares(quantidadeDeExemplares - getQuantidadeDeExemplares());
+    }
 }
 
 void Livro::setNroDiasPermitidoEmprestimo(const int nroDiasPermitidoEmprestimo){
@@ -92,6 +98,60 @@ void Livro::setStatusAgora(const int statusAgora){
     this->statusAgora = statusAgora;
 }
 
+vector<ExemplarLivro> Livro::getExemplares() const{
+    return exemplares;
+}
+
+bool Livro::estaDisponivel(){
+    return getQuantidadeDeExemplaresDisponiveis() > 0;
+}
+
+void Livro::criarExemplares(int numero){
+    if (numero > 0) {
+        for (int i = 0; i < numero; i++){
+            int id = static_cast<int>(exemplares.size()) + 1;
+            exemplares.emplace_back(id, StatusEmprestimo::DISPONIVEL);
+        }
+        quantidadeDeExemplares = getQuantidadeDeExemplares();
+    }
+}
+
+ExemplarLivro Livro::getExemplarDisponivel(){
+    ExemplarLivro* disponivel = buscarExemplarDisponivel();
+    if (disponivel != nullptr){
+        return *disponivel;
+    }
+    return ExemplarLivro(0, StatusEmprestimo::EMPRESTADO);
+}
+
+ExemplarLivro* Livro::buscarExemplarDisponivel(){
+    for (int i = 0; i < exemplares.size(); i++){
+        if (exemplares[i].getStatus() == StatusEmprestimo::DISPONIVEL){
+            return &exemplares[i];
+        }
+    }
+    return nullptr;
+}
+
+bool Livro::emprestarExemplarDisponivel(){
+    ExemplarLivro* disponivel = buscarExemplarDisponivel();
+    if (disponivel != nullptr){
+        disponivel->setStatus(StatusEmprestimo::EMPRESTADO);
+        return true;
+    }
+    return false;
+}
+
+bool Livro::devolverExemplar(int nroDoExemplar){
+    for (int i = 0; i < exemplares.size(); i++){
+        if (exemplares[i].getNroDoExemplar() == nroDoExemplar){
+            exemplares[i].setStatus(StatusEmprestimo::DISPONIVEL);
+            return true;
+        }
+    }
+    return false;
+}
+
 void Livro::setStatusFuturo(const int statusFuturo){
     this->statusFuturo = statusFuturo;
 }
@@ -99,14 +159,6 @@ void Livro::setStatusFuturo(const int statusFuturo){
 void Livro::setNroPaginas(const int nroPaginas){
     this->nroPaginas = nroPaginas;
 }
-
-bool Livro::estaDisponivel(){
-    return true;
-}
-
-void Livro::criarExemplares(int numero){}
-
-ExemplarLivro Livro::getExemplarDisponivel(){}
 
 void Livro::exibe() const{
     cout << "Codigo: " << codigo << "\nTitulo: " << titulo << "\nEdicao: " << edicao

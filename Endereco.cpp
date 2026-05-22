@@ -1,58 +1,60 @@
-#include "endereco.h"
-#include <string>
+#include "Endereco.h"
 #include <iostream>
 using namespace std;
 
-Endereco::Endereco(string rua, int numero, string bairro, string cidade, string estado, string cep) : rua(rua), numero(numero), bairro(bairro), cidade(cidade), estado(estado), cep(cep) {}
+Endereco::Endereco() : rua(""), bairro(""), cidade(""), estado(""), numero(0), cep(0) {}
 
-string Endereco::getRua() const{
+Endereco::Endereco(string rua, string bairro, string cidade, string estado, int numero, int cep)
+    : rua(rua), bairro(bairro), cidade(cidade), estado(estado), numero(numero), cep(cep) {}
+
+string Endereco::getRua(){
     return rua;
 }
 
-int Endereco::getNumero() const{
-    return numero;
-}
-
-string Endereco::getBairro() const{
+string Endereco::getBairro(){
     return bairro;
 }
 
-string Endereco::getCidade() const{
+string Endereco::getCidade(){
     return cidade;
 }
 
-string Endereco::getEstado() const{
+string Endereco::getEstado(){
     return estado;
 }
 
-string Endereco::getCep() const{
+int Endereco::getNumero(){
+    return numero;
+}
+
+int Endereco::getCep(){
     return cep;
 }
 
-void Endereco::setRua(const string rua){
+void Endereco::setRua(string rua){
     this->rua = rua;
 }
 
-void Endereco::setNumero(const int numero){
-    this->numero = numero;
-}
-
-void Endereco::setBairro(const string bairro){
+void Endereco::setBairro(string bairro){
     this->bairro = bairro;
 }
 
-void Endereco::setCidade(const string cidade){
+void Endereco::setCidade(string cidade){
     this->cidade = cidade;
 }
 
-void Endereco::setEstado(const string estado){
+void Endereco::setEstado(string estado){
     this->estado = estado;
 }
 
-void Endereco::setCep(const string cep){
+void Endereco::setNumero(int numero){
+    this->numero = numero;
+}
+
+void Endereco::setCep(int cep){
     this->cep = cep;
 }
 
-void Endereco::exibe() const{
+void Endereco::imprimirEndereco() const{
     cout << "Rua: " << rua << "\nNumero: " << numero << "\nBairro: " << bairro << "\nCidade: " << cidade << "\nEstado: " << estado << "\nCep: " << cep << endl;
 }

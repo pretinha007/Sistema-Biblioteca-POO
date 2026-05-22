@@ -1,6 +1,6 @@
 #ifndef ACERVO_H
 #define ACERVO_H
-#include "livro.h"
+#include "Livro.h"
 using std::string;
 using std::vector;
 
@@ -9,6 +9,7 @@ class Acervo{
         Acervo(vector<Livro>& acervo);
 
         vector<Livro> getAcervo() const;
+        Livro* buscarLivro(int codigo);
 
         void setAcervo(const vector<Livro>& acervo);
         void acrescentarLivro(Livro& livro);

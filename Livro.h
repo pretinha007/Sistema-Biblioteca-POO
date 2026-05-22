@@ -41,6 +41,11 @@ class Livro{
         bool estaDisponivel();
         void criarExemplares(int numero);
         ExemplarLivro getExemplarDisponivel();
+        ExemplarLivro* buscarExemplarDisponivel();
+        bool emprestarExemplarDisponivel();
+        bool devolverExemplar(int nroDoExemplar);
+        int getQuantidadeDeExemplaresDisponiveis() const;
+        vector<ExemplarLivro> getExemplares() const;
 
         void exibe() const;
 
@@ -57,6 +62,7 @@ class Livro{
         int statusAgora;
         int statusFuturo;
         int nroPaginas;
+        vector<ExemplarLivro> exemplares;
 };
 
 #endif

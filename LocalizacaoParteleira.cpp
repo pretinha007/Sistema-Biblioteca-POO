@@ -1,4 +1,4 @@
-#include "localizacaoprateleira.h"
+#include "LocalizacaoParteleira.h"
 #include <iostream>
 using namespace std;
 

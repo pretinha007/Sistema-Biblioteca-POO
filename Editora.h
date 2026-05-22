@@ -2,7 +2,7 @@
 #define EDITORA_H
 #include <string>
 #include <iostream>
-#include "endereco.h"
+#include "Endereco.h"
 using namespace std;
 
 class Editora {

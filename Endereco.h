@@ -30,6 +30,6 @@ public:
     void setNumero(int numero);
     void setCep(int cep);
 
-    void imprimirEndereco();
+    void imprimirEndereco() const;
 };
 #endif

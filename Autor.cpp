@@ -1,4 +1,4 @@
-#include "autor.h"
+#include "Autor.h"
 #include <iostream>
 using namespace std;
 

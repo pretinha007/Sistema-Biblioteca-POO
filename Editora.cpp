@@ -1,11 +1,10 @@
 #include <string>
 #include <iostream>
-#include "editora.h"
-#include "endereco.h"
+#include "Editora.h"
+#include "Endereco.h"
 using namespace std;
 
-Endereco::Endereco(string rua, int numero, string bairro, string cidade, string estado, string cep) : rua(rua), numero(numero), bairro (bairro), cidade(cidade), estado(estado), cep(cep) {
-}
+Editora::Editora(int codigo, string nome, Endereco& endereco) : codigo(codigo), nome(nome), endereco(endereco) {}
 
 //Getters
 int Editora::getCodigo() const{
@@ -35,6 +34,6 @@ void Editora::setEndereco(const Endereco& endereco){
 
 //Exibe
 void Editora::exibe() const {
-    cout << "Codigo: " << codigo << "\nNome: " << nome << "\nEndereco: ";
-    endereco.exibe();
+    cout << "Codigo: " << codigo << "\nNome: " << nome << "\nEndereco: \n";
+    endereco.imprimirEndereco();
 }

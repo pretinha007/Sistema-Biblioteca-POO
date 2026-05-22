@@ -1,12 +1,13 @@
 #ifndef USUARIO_H
 #define USUARIO_H
 #include <string>
-#include "StatusEmprestimo.h"
+#include "StatusUsuario.h"
 using namespace std;
 
 class Usuario{
     public:
         Usuario(int codigo, string nome, StatusUsuario status);
+        virtual ~Usuario() {}
 
         int getCodigo() const;
         string getNome() const;
@@ -16,12 +17,13 @@ class Usuario{
         void setNome(const string nome);
         void setStatus(const StatusUsuario status);
 
-        void exibe() const;
+        virtual void exibe() const;
 
     private:
         int codigo;
         string nome;
         StatusUsuario status;
+        
 };
 
 #endif

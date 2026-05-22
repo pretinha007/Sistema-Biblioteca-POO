@@ -1,46 +1,104 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <memory>
 #include "Livro.h"
+#include "Editora.h"
+#include "Endereco.h"
+#include "Autor.h"
+#include "Aluno.h"
+#include "Professor.h"
+#include "Acervo.h"
+#include "Emprestimo.h"
+#include "Reserva.h"
+#include "gerenciadorEmprestimo.h"
 
 using namespace std;
 
 int main() {
-    //Instanciando os livros de forma estática
-    Livro livro1("A Culpa e das Estrelas", "John Green", "romance jovem", 1, 288);
-    Livro livro2("Cidades de Papel", "John Green", "romance jovem", 2, 304);
+    Endereco endereco1("Rua das Flores", "Jardim", "São Paulo", "SP", 123, 1001000);
+    Editora editora1(1, "Editora Exemplo", endereco1);
+    vector<Autor> autores1;
+    autores1.emplace_back(1, "John Green");
 
-    livro1.setGenero("Drama"); // Alterando Genero usando set
-    cout << "Lendo via Get: " << livro1.getTitulo() << " - Genero: " << livro1.getGenero() << endl;
+    Livro livro1(1, "A Culpa e as Estrelas", 1, 0.0f, editora1, 2012, 5, 14, autores1, 1, 1, 288);
+    Livro livro2(2, "Cidades de Papel", 2, 0.0f, editora1, 2013, 3, 14, autores1, 0, 1, 304);
 
-    cout << "\n--- EXIBINDO LIVROS DE FORMA ESTÁTICA ---" << endl;
-    livro1.imprimirLivros();
+    vector<Livro> livros = {livro1, livro2};
+    Acervo acervo(livros);
+
+    Livro* livro1Ptr = acervo.buscarLivro(1);
+    Livro* livro2Ptr = acervo.buscarLivro(2);
+
+    vector<Emprestimo> emprestimos;
+    vector<Reserva> reservas;
+    GerenciadorDeEmprestimos gerenciador(emprestimos, reservas);
+
+    cout << "--- ACERVO INICIAL ---" << endl;
+    acervo.exibe();
+
+    cout << "\n--- LIVROS DISPONIVEIS ---" << endl;
+    acervo.listarLivrosDisponiveis();
+
+    cout << "\n--- LIVROS INDISPONIVEIS ---" << endl;
+    acervo.listarLivrosIndisponiveis();
+
+    cout << "\n--- DEMONSTRANDO POLIMORFISMO DE USUARIO ---" << endl;
+    Usuario* usuario1 = new Aluno(1, "Maria Silva", StatusUsuario::HABILITADO);
+    Usuario* usuario2 = new Professor(2, "Dr. Carlos", StatusUsuario::EM_DEBITO);
+
+    usuario1->exibe();
     cout << endl;
-    livro2.imprimirLivros();
-
-    //Instanciando os livros de forma dinâmica
-    Livro* livro3 = new Livro("Sol da Meia-Noite", "Stephenie Meyer", "fantasia e romance", 3, 736);
-    Livro* livro4 = new Livro("Jogos Vorazes", "Suzanne Collins", "aventura", 4, 400);
-
- 
-    livro3->setNumeroPaginas(800); // alterando numero de paginas usando set
-    cout << "\nLendo via Get: " << livro3->getTitulo() << " - Paginas: " << livro3->getNumeroPaginas() << endl;
-
-    cout << "\n--- EXIBINDO LIVROS DE FORMA DINÂMICA ---" << endl;
-    livro3->imprimirLivros(); 
+    usuario2->exibe();
     cout << endl;
-    livro4->imprimirLivros();
 
-    //Exclundo o 2 livro usando o getAtivo
-    cout << "\n--- EXCLUINDO LIVRO: " << livro2.getTitulo() << " ---" << endl;
-    livro2.setAtivo(false); 
+    if (livro1Ptr == nullptr || livro2Ptr == nullptr) {
+        cout << "Erro: nao foi possivel encontrar livro no acervo." << endl;
+        return 1;
+    }
 
-    // Verificando a exclusão
-    livro2.imprimirLivros();
+    cout << "\n--- CRIANDO RESERVA ---" << endl;
+    gerenciador.criarReserva(*usuario1, *livro1Ptr, 20260520);
+    gerenciador.listarTodasReservas();
+    gerenciador.listarItensReservas();
 
+    cout << "\n--- CRIANDO EMPRÉSTIMO DIRETO ---" << endl;
+    gerenciador.criarEmprestimo(*usuario1, *livro1Ptr, 20260520, 20260603);
+    gerenciador.listarTodosEmprestimosAtuais();
 
-    // Liberando memória
-    delete livro3;
-    delete livro4;
+    cout << "\n--- CONVERTENDO RESERVA EM EMPRÉSTIMO ---" << endl;
+    if (!gerenciador.getReservas().empty()) {
+        Reserva reservaAtiva = gerenciador.getReservas().front();
+        gerenciador.criarEmprestimoAPartirDeReserva(reservaAtiva, *livro1Ptr);
+    }
+    gerenciador.listarTodasReservas();
+    gerenciador.listarItensReservas();
+
+    cout << "\n--- ACERVO APOS EMPRÉSTIMO ---" << endl;
+    acervo.listarLivrosDisponiveis();
+    acervo.listarLivrosIndisponiveis();
+
+    cout << "\n--- EMPRESTIMOS DO USUARIO 1 ---" << endl;
+    gerenciador.listarEmprestimosDoUsuario(*usuario1);
+
+    cout << "\n--- RESERVAS DO LIVRO 1 ---" << endl;
+    gerenciador.listarReservasDoLivro(*livro1Ptr);
+
+    cout << "\n--- DEVOLVENDO EMPRESTIMO ---" << endl;
+    gerenciador.devolverEmprestimo(*livro1Ptr, usuario1->getCodigo(), 20260601);
+    gerenciador.listarTodosEmprestimosAtuais();
+
+    cout << "\n--- ACERVO APOS DEVOLUCAO ---" << endl;
+    acervo.listarLivrosDisponiveis();
+    acervo.listarLivrosIndisponiveis();
+
+    cout << "\n--- REMOVENDO LIVRO 2 DO ACERVO ---" << endl;
+    gerenciador.removerDoAcervo(acervo, *livro2Ptr);
+    cout << "\n--- ACERVO APOS REMOCAO ---" << endl;
+    acervo.exibe();
+
+    delete usuario1;
+    delete usuario2;
 
     return 0;
 }
