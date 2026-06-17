@@ -1,22 +1,57 @@
 #include <iostream>
 #include <string>
 #include "itemReserva.h"
-#include "Livro.h"
-using namespace std;
+#include "exemplarLivro.h"
+#include "livro.h"
+#include "data.h"
+using std::string;
+using std::cout;
+using std::endl;
 
-itemReserva::itemReserva(int reservaId, int nroDoltem, int dataDeRetirada, Livro& livro)
-    : reservaId(reservaId), nroDoltem(nroDoltem), dataDeRetirada(dataDeRetirada), livro(livro) {}
+ItemReserva::ItemReserva(int numltem, Data dataRetirada,  Livro& livro, ExemplarLivro& exemplar) : numltem(numltem), dataRetirada(dataRetirada), livro(livro), exemplar(exemplar){}
 
-int itemReserva::getReservaId() const{ return reservaId; }
-int itemReserva::getNroDoltem() const{ return nroDoltem; }
-int itemReserva::getDataDeRetirada() const{ return dataDeRetirada;}
-Livro itemReserva::getLivro() const{ return livro; }
-void itemReserva::setReservaId(const int reservaId){ this->reservaId = reservaId;}
-void itemReserva::setNroDoltem(const int nroDoltem){ this->nroDoltem = nroDoltem;}
-void itemReserva::setDataDeRetirada(const int dataDeRetirada){ this->dataDeRetirada = dataDeRetirada;}
-void itemReserva::setLivro(const Livro& livro){ this->livro = livro;}
+int ItemReserva::getNumltem() const{
+    return numltem;
+}
 
-void itemReserva::exibe() const {
-    cout << "Nro do Item: " << nroDoltem << "\nData de Retirada: " << dataDeRetirada << "\nLivro: ";
-    livro.exibe();
+Data ItemReserva::getDataRetirada() const{
+    return dataRetirada;
+}
+
+ExemplarLivro& ItemReserva::getExemplarLivro(){
+    return exemplar;
+}
+
+ExemplarLivro ItemReserva::getExemplarLivro() const {
+    return exemplar;
+}
+
+Livro ItemReserva::getLivro() const{
+    return livro;
+}
+
+void ItemReserva::setNumltem(const int numltem){
+    this->numltem = numltem;
+}
+
+void ItemReserva::setDataRetirada(const Data dataRetirada){
+    this->dataRetirada = dataRetirada;
+}
+
+void ItemReserva::setExemplarLivro(const ExemplarLivro& exemplar){
+    this->exemplar = exemplar;
+}
+
+void ItemReserva::setLivro(const Livro& livro){
+    this->livro = livro;
+}
+
+void ItemReserva::exibe() const {
+    cout << "Livro: ";
+         livro.getTitulo();
+    cout << "\nNumero do item: " << numltem << 
+         "\nData de retirada: ";
+         dataRetirada.exibe(); 
+    cout << "\nExemplar: ";
+         exemplar.getNroDoExemplar();
 }

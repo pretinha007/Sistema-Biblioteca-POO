@@ -1,31 +1,33 @@
-#ifndef ITEMRESERVA_H
-#define ITEMRESERVA_H
+#ifndef ItemReserva_H
+#define ItemReserva_H
 #include <string>
-#include <iostream>
-#include "Livro.h"
-using namespace std;
+#include "livro.h"
+#include "exemplarLivro.h"
+#include "data.h"
+using std::string;
 
-class itemReserva {
+class ItemReserva {
     public:
-        itemReserva(int reservaId, int nroDoltem, int dataDeRetirada, Livro& livro);
+        ItemReserva(int numltem, Data dataRetirada, Livro& livro, ExemplarLivro& exemplar);
 
-        int getReservaId() const;
-        int getNroDoltem() const;
-        int getDataDeRetirada() const;
+        int getNumltem() const;
+        Data getDataRetirada() const;
+        ExemplarLivro& getExemplarLivro();
+        ExemplarLivro getExemplarLivro() const;
         Livro getLivro() const;
 
-        void setReservaId(const int reservaId);
-        void setNroDoltem(const int nroDoltem);
-        void setDataDeRetirada(const int dataDeRetirada);
-        void setLivro(const Livro& livro);
+        void setNumltem(const int numltem);
+        void setDataRetirada(const Data dataRetirada);
+        void setExemplarLivro(const ExemplarLivro& exemplar);
+        void setLivro(const Livro&livro);
 
         void exibe() const;
 
     private:
-        int reservaId;
-        int nroDoltem;
-        int dataDeRetirada;
+        int numltem;
+        Data dataRetirada;
         Livro livro;
+        ExemplarLivro exemplar;
 };
 
 #endif
