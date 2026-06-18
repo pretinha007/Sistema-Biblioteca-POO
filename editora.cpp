@@ -12,30 +12,14 @@ Editora::Editora(int codigo, string nome, Endereco& endereco) : codigo(codigo), 
 Editora::Editora(){}
 
 //Getters
-int Editora::getCodigo() const{
-    return this->codigo;
-}
-
-string Editora::getNome() const{
-    return this->nome;
-}
-
-Endereco Editora::getEndereco() const{
-    return this->endereco;
-}
+int Editora::getCodigo() const{ return this->codigo;}
+string Editora::getNome() const{ return this->nome; }
+Endereco Editora::getEndereco() const{ return this->endereco;}
 
 //Setters
-void Editora::setCodigo(const int codigo){
-    this->codigo = codigo;
-}
-
-void Editora::setNome(const string nome){
-    this->nome = nome;
-}
-
-void Editora::setEndereco(const Endereco& endereco){
-    this->endereco = endereco;
-}
+void Editora::setCodigo(const int codigo){ this->codigo = codigo;}
+void Editora::setNome(const string nome){ this->nome = nome; }
+void Editora::setEndereco(const Endereco& endereco){ this->endereco = endereco;}
 
 //Exibe
 void Editora::exibe() const{

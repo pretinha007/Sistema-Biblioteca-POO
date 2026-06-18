@@ -1,6 +1,6 @@
 #include "livro.h"
 #include "statusemprestimo.h"
-#include "exemplarLivro.h"
+#include "exemplarlivro.h"
 #include <iostream>
 using std::string;
 using std::vector;
@@ -85,33 +85,15 @@ void Livro::setEdicao(const int edicao){
     this->edicao = edicao;
 }
 
-void Livro::setPreco(const float preco){
-    this->preco = preco;
-}
-
-void Livro::setEditora(const Editora& editora){
-    this->editora = editora;
-}
-
-void Livro::setAnoPublicacao(const int anoPublicacao){
-    this->anoPublicacao = anoPublicacao;
-}
-
-void Livro::setQuantidadeDeExemplares(){
-    this->quantidadeDeExemplares = exemplares.size();
-}
-
+void Livro::setPreco(const float preco){ this->preco = preco; }
+void Livro::setEditora(const Editora& editora){ this->editora = editora; }
+void Livro::setAnoPublicacao(const int anoPublicacao){ this->anoPublicacao = anoPublicacao; }
+void Livro::setQuantidadeDeExemplares(){ this->quantidadeDeExemplares = exemplares.size();}
 void Livro::setNroDiasPermitidoEmprestimo(const int nroDiasPermitidoEmprestimo){
     this->nroDiasPermitidoEmprestimo = nroDiasPermitidoEmprestimo;
 }
-
-void Livro::setAutores(const vector<Autor>& autores){
-    this->autores = autores;
-}
-
-void Livro::setNroPaginas(const int nroPaginas){
-    this->nroPaginas = nroPaginas;
-}
+void Livro::setAutores(const vector<Autor>& autores){ this->autores = autores;}
+void Livro::setNroPaginas(const int nroPaginas){ this->nroPaginas = nroPaginas; }
 
 bool Livro::estaDisponivel(){
     for(size_t i = 0; i < exemplares.size(); i++){

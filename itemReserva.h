@@ -2,7 +2,7 @@
 #define ItemReserva_H
 #include <string>
 #include "livro.h"
-#include "exemplarLivro.h"
+#include "exemplarlivro.h"
 #include "data.h"
 using std::string;
 

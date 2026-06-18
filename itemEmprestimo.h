@@ -1,7 +1,7 @@
 #ifndef ITEMEMPRESTIMO_H
 #define ITEMEMPRESTIMO_H
 #include "livro.h"
-#include "exemplarLivro.h"
+#include "exemplarlivro.h"
 #include "data.h"
 
 class ItemEmprestimo{

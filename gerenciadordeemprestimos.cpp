@@ -18,21 +18,12 @@ using std::cin;
 
 GerenciadorDeEmprestimos::GerenciadorDeEmprestimos(Repositorio<Emprestimo>& repoEmprestimos, Repositorio<Reserva>& repoReservas, Repositorio<Usuario>& repoUsuarios, Repositorio<Livro>& repoLivros) : repoEmprestimos(repoEmprestimos), repoReservas(repoReservas), repoUsuarios(repoUsuarios), repoLivros(repoLivros){}
 
-Repositorio<Emprestimo>& GerenciadorDeEmprestimos::getEmprestimos(){
-    return repoEmprestimos;
-}
-
-Repositorio<Reserva>& GerenciadorDeEmprestimos::getReservas(){
-    return repoReservas;
-}
-
+Repositorio<Emprestimo>& GerenciadorDeEmprestimos::getEmprestimos(){ return repoEmprestimos; }
+Repositorio<Reserva>& GerenciadorDeEmprestimos::getReservas(){ return repoReservas;}
 void GerenciadorDeEmprestimos::setEmprestimos(Repositorio<Emprestimo>& repoEmprestimos){
     this->repoEmprestimos = repoEmprestimos;
 }
-
-void GerenciadorDeEmprestimos::setReservas(Repositorio<Reserva>& repoReservas){
-    this->repoReservas = repoReservas;
-}
+void GerenciadorDeEmprestimos::setReservas(Repositorio<Reserva>& repoReservas){ this->repoReservas = repoReservas; }
 
 void GerenciadorDeEmprestimos::criarReserva(){
     string nomeUsuario;

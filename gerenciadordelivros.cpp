@@ -13,29 +13,12 @@ using std::endl;
 
 GerenciadorDeLivros::GerenciadorDeLivros(Repositorio<Livro>& repoLivros, Repositorio<Editora>& repoEditoras, Repositorio<Autor>& repoAutores) : repoLivros(repoLivros), repoEditoras(repoEditoras), repoAutores(repoAutores){}
 
-Repositorio<Livro>& GerenciadorDeLivros::getLivros(){
-    return repoLivros;
-}
-
-Repositorio<Editora>& GerenciadorDeLivros::getRepoEditoras(){
-    return repoEditoras;
-}
-
-Repositorio<Autor>& GerenciadorDeLivros::getRepoAutores(){
-    return repoAutores;
-}
-
-void GerenciadorDeLivros::setLivros(Repositorio<Livro>& repoLivros){
-    this->repoLivros = repoLivros;
-}
-
-void GerenciadorDeLivros::setRepoEditoras(Repositorio<Editora>& repoEditoras){
-    this->repoEditoras = repoEditoras;
-}
-
-void GerenciadorDeLivros::setRepoAutores(Repositorio<Autor>& repoAutores){
-    this->repoAutores = repoAutores;
-}
+Repositorio<Livro>& GerenciadorDeLivros::getLivros(){ return repoLivros; }
+Repositorio<Editora>& GerenciadorDeLivros::getRepoEditoras(){ return repoEditoras; }
+Repositorio<Autor>& GerenciadorDeLivros::getRepoAutores(){ return repoAutores; }
+void GerenciadorDeLivros::setLivros(Repositorio<Livro>& repoLivros){ this->repoLivros = repoLivros; }
+void GerenciadorDeLivros::setRepoEditoras(Repositorio<Editora>& repoEditoras){ this->repoEditoras = repoEditoras; }
+void GerenciadorDeLivros::setRepoAutores(Repositorio<Autor>& repoAutores){ this->repoAutores = repoAutores; }
 
 void GerenciadorDeLivros::cadastrarLivro(){
     string titulo;
