@@ -10,41 +10,17 @@ using std::endl;
 
 ItemReserva::ItemReserva(int numltem, Data dataRetirada,  Livro& livro, ExemplarLivro& exemplar) : numltem(numltem), dataRetirada(dataRetirada), livro(livro), exemplar(exemplar){}
 
-int ItemReserva::getNumltem() const{
-    return numltem;
-}
-
-Data ItemReserva::getDataRetirada() const{
-    return dataRetirada;
-}
-
-ExemplarLivro& ItemReserva::getExemplarLivro(){
-    return exemplar;
-}
-
-ExemplarLivro ItemReserva::getExemplarLivro() const {
-    return exemplar;
-}
-
-Livro ItemReserva::getLivro() const{
-    return livro;
-}
-
-void ItemReserva::setNumltem(const int numltem){
-    this->numltem = numltem;
-}
-
+int ItemReserva::getNumltem() const{ return numltem;}
+Data ItemReserva::getDataRetirada() const{ return dataRetirada; }
+ExemplarLivro& ItemReserva::getExemplarLivro(){ return exemplar; }
+ExemplarLivro ItemReserva::getExemplarLivro() const { return exemplar; }
+Livro ItemReserva::getLivro() const{ return livro; }
+void ItemReserva::setNumltem(const int numltem){ this->numltem = numltem; }
 void ItemReserva::setDataRetirada(const Data dataRetirada){
-    this->dataRetirada = dataRetirada;
-}
-
+    this->dataRetirada = dataRetirada; }
 void ItemReserva::setExemplarLivro(const ExemplarLivro& exemplar){
-    this->exemplar = exemplar;
-}
-
-void ItemReserva::setLivro(const Livro& livro){
-    this->livro = livro;
-}
+     this->exemplar = exemplar; }
+void ItemReserva::setLivro(const Livro& livro){ this->livro = livro;}
 
 void ItemReserva::exibe() const {
     cout << "Livro: ";

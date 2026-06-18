@@ -8,10 +8,7 @@ using std::endl;
 
 GerenciadorDeUsuarios::GerenciadorDeUsuarios(Repositorio<Usuario>& repoUsuarios) : repoUsuarios(repoUsuarios){}
 
-Repositorio<Usuario>& GerenciadorDeUsuarios::getRepoUsuarios(){
-    return repoUsuarios;
-}
-
+Repositorio<Usuario>& GerenciadorDeUsuarios::getRepoUsuarios(){ return repoUsuarios; }
 void GerenciadorDeUsuarios::setRepoUsuarios(const Repositorio<Usuario>& repoUsuarios){
     this->repoUsuarios = repoUsuarios;
 }

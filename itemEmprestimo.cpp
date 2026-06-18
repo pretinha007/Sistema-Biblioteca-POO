@@ -1,6 +1,6 @@
-#include "itememprestimo.h"
+#include "itemEmprestimo.h"
 #include "livro.h"
-#include "exemplarLivro.h"
+#include "exemplarlivro.h"
 #include "data.h"
 #include <iostream>
 using std::cout;
