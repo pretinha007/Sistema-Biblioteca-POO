@@ -1,4 +1,5 @@
 #include "gerenciadordeemprestimos.h"
+#include "excecoes.h"
 #include <vector>
 #include <iostream>
 #include "emprestimo.h"
@@ -44,9 +45,9 @@ void GerenciadorDeEmprestimos::criarReserva(){
         return;
     }
 
-    if(usuario->getStatus() == StatusUsuario::EM_DEBITO){
-        cout << "Usuario em debito. Nao foi possivel realizar reserva.\n";
-        return;
+    if (usuario->getStatus() == StatusUsuario::EM_DEBITO) {
+    //aplicando throw!
+    throw RegraNegocioException("Erro de Emprestimo: O usuario possui debitos pendentes e nao pode realizar novos emprestimos.");
     }
 
     string nomeLivro;
@@ -118,8 +119,8 @@ void GerenciadorDeEmprestimos::criarEmprestimo(){
     }
 
     if(usuario->getStatus() == StatusUsuario::EM_DEBITO){
-        cout << "Usuario em debito. Nao foi possivel realizar emprestimo.\n";
-        return;
+        //aplicando throw
+        throw RegraNegocioException("Erro de Emprestimo: O usuario possui debitos pendentes e nao pode realizar novos emprestimos.");
     }
 
     int dia, mes, ano;
@@ -150,10 +151,10 @@ void GerenciadorDeEmprestimos::criarEmprestimo(){
         return;
     }
 
-    if(!livro->estaDisponivel()){
-        cout << "Livro sem exemplares disponiveis.\n";
-        return;
-    }
+    if (!livro->estaDisponivel()) {
+    //Aplicando throw!
+    throw RegraNegocioException("Erro de Emprestimo: Nao ha exemplares disponiveis para o livro selecionado.");
+}
 
     ExemplarLivro& exemplar = livro->getExemplarDisponivel();
     exemplar.setStatus(StatusEmprestimo::EMPRESTADO);

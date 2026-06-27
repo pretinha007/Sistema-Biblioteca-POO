@@ -1,4 +1,5 @@
 #include "sistemabiblioteca.h"
+#include "excecoes.h"
 #include <iostream>
 using std::cout;
 using std::cin;
@@ -50,36 +51,46 @@ void SistemaBiblioteca::menuCadastros(){
              << "Opcao: ";
         cin >> opcao;
 
-        switch(opcao){
-            case 1:  gerenciadorLivros.cadastrarLivro(); 
-                break;
-            case 2:  gerenciadorLivros.editarLivro(); 
-                break;
-            case 3:  gerenciadorLivros.removerLivro(); 
-                break;
-            case 4:  gerenciadorLivros.cadastrarEditora(); 
-                break;
-            case 5:  gerenciadorLivros.editarEditora(); 
-                break;
-            case 6:  gerenciadorLivros.removerEditora(); 
-                break;
-            case 7:  gerenciadorLivros.cadastrarAutor(); 
-                break;
-            case 8:  gerenciadorLivros.editarAutor(); 
-                break;
-            case 9:  gerenciadorLivros.removerAutor(); 
-                break;
-            case 10: gerenciadorUsuarios.cadastrarUsuario(); 
-                break;
-            case 11: gerenciadorUsuarios.editarUsuario(); 
-                break;
-            case 12: gerenciadorUsuarios.removerUsuario(); 
-                break;
-            case 0: 
-                break;
-            default: 
-                cout << "Opcao invalida\n";
+        try {
+            switch(opcao){
+                case 1:  gerenciadorLivros.cadastrarLivro(); 
+                    break;
+                case 2:  gerenciadorLivros.editarLivro(); 
+                    break;
+                case 3:  gerenciadorLivros.removerLivro(); 
+                    break;
+                case 4:  gerenciadorLivros.cadastrarEditora(); 
+                    break;
+                case 5:  gerenciadorLivros.editarEditora(); 
+                    break;
+                case 6:  gerenciadorLivros.removerEditora(); 
+                    break;
+                case 7:  gerenciadorLivros.cadastrarAutor(); 
+                    break;
+                case 8:  gerenciadorLivros.editarAutor(); 
+                    break;
+                case 9:  gerenciadorLivros.removerAutor(); 
+                    break;
+                case 10: gerenciadorUsuarios.cadastrarUsuario(); 
+                    break;
+                case 11: gerenciadorUsuarios.editarUsuario(); 
+                    break;
+                case 12: gerenciadorUsuarios.removerUsuario(); 
+                    break;
+                case 0: 
+                    break;
+                default: 
+                    cout << "Opcao invalida\n";
+            }
+        } 
+        //tratando as exceções lançadas lá no gerenciador
+        catch (const ElementoNaoEncontradoException& e) {
+            cout << "\nERRO DE CADASTRO " << e.what() << endl;
+        } 
+        catch (const RegraNegocioException& e) {
+            cout << "\nREGRA DE NEGOCIO VIOLADA " << e.what() << endl;
         }
+
     } while(opcao != 0);
 }
 
@@ -93,32 +104,42 @@ void SistemaBiblioteca::menuEmprestimos(){
              << "Opcao: ";
         cin >> opcao;
 
-        switch(opcao){
-            case 1: 
-                gerenciadorEmprestimos.criarReserva();
+        try {
+            switch(opcao){
+                case 1: 
+                    gerenciadorEmprestimos.criarReserva();
+                        break;
+                case 2: {
+                    gerenciadorEmprestimos.criarEmprestimo();
                     break;
-            case 2: {
-                gerenciadorEmprestimos.criarEmprestimo();
-                break;
-            }
-            case 3: {
-                int id;
-                cout << "ID da Reserva: "; cin >> id;
-                Reserva* reserva = gerenciadorEmprestimos.getReservas().buscarPorCodigo(id);
-
-                if(!reserva){ 
-                    cout << "Reserva nao encontrada\n"; 
-                    break; 
                 }
+                case 3: {
+                    int id;
+                    cout << "ID da Reserva: "; cin >> id;
+                    Reserva* reserva = gerenciadorEmprestimos.getReservas().buscarPorCodigo(id);
 
-                gerenciadorEmprestimos.criarEmprestimoAPartirDeReserva(*reserva);
-                break;
+                    if(!reserva){ 
+                        //aplicando throw
+                        throw ElementoNaoEncontradoException("Reserva nao encontrada."); 
+                    }
+
+                    gerenciadorEmprestimos.criarEmprestimoAPartirDeReserva(*reserva);
+                    break;
+                }
+                case 0: 
+                    break;
+                default: 
+                    cout << "Opcao invalida\n";
             }
-            case 0: 
-                break;
-            default: 
-                cout << "Opcao invalida\n";
         }
+        //tratando os erros que possam acontecer durante os empréstimos ou reservas
+        catch (const ElementoNaoEncontradoException& e) {
+            cout << "\nERRO " << e.what() << endl;
+        }
+        catch (const RegraNegocioException& e) {
+            cout << "\nREGRA DE NEGOCIO VIOLADA " << e.what() << endl;
+        }
+
     } while(opcao != 0);
 }
 

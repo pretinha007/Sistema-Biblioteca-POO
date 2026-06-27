@@ -1,4 +1,5 @@
 #include "gerenciadordelivros.h"
+#include "excecoes.h"
 #include <vector>
 #include <iostream>
 #include "livro.h"
@@ -64,8 +65,8 @@ void GerenciadorDeLivros::cadastrarLivro(){
         } else {
             editora = repoEditoras.buscarPorCodigo(codigoEditora);
             if(!editora){
-                cout << "Editora nao encontrada.\n";
-                return;
+                // Tiramos cout e return, lançamos a exceção!
+                throw ElementoNaoEncontradoException("Editora com o codigo " + std::to_string(codigoEditora) + " nao foi encontrada.");
             }
         }
     } else {
@@ -89,11 +90,11 @@ void GerenciadorDeLivros::cadastrarLivro(){
                 autores.push_back(repoAutores.listar().back());
             } else {
                 Autor* autor = repoAutores.buscarPorCodigo(codigoAutor);
-                if(autor){
-                    autores.push_back(*autor);
-                } else{
-                    cout << "Autor nao encontrado.\n";
+                if(!autor){
+                    // Se o autor for nulo, lança a exceção e cancela o cadastro na hora!
+                    throw ElementoNaoEncontradoException("Autor com o codigo " + std::to_string(codigoAutor) + " nao foi encontrado.");
                 }
+                autores.push_back(*autor);
             }
         } else{
             cout << "Cadastre o primeiro autor: ";
@@ -247,7 +248,7 @@ void GerenciadorDeLivros::editarLivro(){
                 if(editora){
                     livro->setEditora(*editora);
                 } else{
-                    cout << "Editora nao encontrada." << endl;
+                    throw ElementoNaoEncontradoException("Editora com o codigo " + std::to_string(codigoEditora) + " nao foi encontrada.");
                 }
                 break;
             }
@@ -269,8 +270,7 @@ void GerenciadorDeLivros::editarEditora(){
 
     Editora* editora = repoEditoras.buscarPorCodigo(codigo);
     if(!editora){
-        cout << "Editora nao encontrada." << endl;
-        return;
+        throw ElementoNaoEncontradoException("Editora com o codigo " + std::to_string(codigo) + " nao foi encontrada.");
     }
 
     string novoNome;
@@ -313,8 +313,7 @@ void GerenciadorDeLivros::editarAutor(){
 
     Autor* autor = repoAutores.buscarPorCodigo(codigo);
     if(!autor){
-        cout << "Autor nao encontrado.\n";
-        return;
+        throw ElementoNaoEncontradoException("Autor com o codigo " + std::to_string(codigo) + " nao foi encontrado.");
     }
 
     string novoNome;
@@ -336,8 +335,8 @@ void GerenciadorDeLivros::removerLivro(){
         if(livros[i].getCodigo() == codigo){
 
             if(!livros[i].estaDisponivel()){
-                cout << "Livro possui exemplar emprestado. Nao e possivel remover." << endl;
-                return;
+                // Alterei aqui 
+                throw RegraNegocioException("Erro de Negocio: O livro '" + livros[i].getTitulo() + "' possui exemplares sob emprestimo e nao pode ser removido.");
             }
 
             repoLivros.remover(i);

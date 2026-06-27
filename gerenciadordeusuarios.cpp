@@ -1,4 +1,5 @@
 #include "gerenciadordeusuarios.h"
+#include "excecoes.h"
 #include "repositorio.h"
 #include "usuario.h"
 #include <iostream>
@@ -21,8 +22,8 @@ void GerenciadorDeUsuarios::cadastrarUsuario(){
     vector<Usuario>& usuarios = repoUsuarios.listar();
     for(size_t i = 0; i < usuarios.size(); i++){
         if(usuarios[i].getNome() == nome){
-            cout << "Usuario " << nome << " ja cadastrado." << endl;
-            return;
+            //aplicando throw
+            throw RegraNegocioException("Erro de Cadastro: O usuario '" + nome + "' ja esta cadastrado no sistema.");
         }
     }
 
@@ -60,8 +61,8 @@ void GerenciadorDeUsuarios::removerUsuario(){
     for(size_t i = 0; i < usuarios.size(); i++){
         if(usuarios[i].getCodigo() == codigo){
             if(usuarios[i].getStatus() == StatusUsuario::EM_DEBITO){
-                cout << "Usuario em debito. Nao e possivel remover.\n";
-                return;
+                //aplicando throw
+                throw RegraNegocioException("Erro de Negocio: O usuario '" + usuarios[i].getNome() + "' possui pendencias e nao pode ser removido.");
             }
 
             repoUsuarios.remover(i);
