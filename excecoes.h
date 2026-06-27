@@ -4,7 +4,7 @@
 #include <exception>
 #include <string>
 
-// Exceção para quando procuramos algo (Autor, Editora, Livro, Usuário) e não existe
+// Exceção para quando procuramos algo (Autor, Editora, Livro, Usuário) e não existir
 class ElementoNaoEncontradoException : public std::exception {
 private:
     std::string mensagem;
@@ -17,7 +17,7 @@ public:
     }
 };
 
-// Exceção para quando violamos uma regra (Duplicados, Usuário em Débito, Livro Emprestado)
+//Exceção para quando alguma regra de negocio for violada
 class RegraNegocioException : public std::exception {
 private:
     std::string mensagem;
