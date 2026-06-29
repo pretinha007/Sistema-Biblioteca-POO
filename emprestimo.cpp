@@ -7,17 +7,17 @@
 using std::cout;
 using std::endl;
 
-Emprestimo::Emprestimo(int codigo, Usuario usuario, Data dataRetirada, Data dataPrevistaDevolucao, Data dataDevolucao, StatusEmprestimo status, vector<ItemEmprestimo>& itensEmprestimo) : codigo(codigo), usuario(usuario), dataRetirada(dataRetirada), dataPrevistaDevolucao(dataPrevistaDevolucao), dataDevolucao(dataDevolucao), status(status), itensEmprestimo(itensEmprestimo){}
+Emprestimo::Emprestimo(int codigo, Usuario* usuario, Data dataRetirada, Data dataPrevistaDevolucao, Data dataDevolucao, StatusEmprestimo status, vector<ItemEmprestimo>& itensEmprestimo) : codigo(codigo), usuario(usuario), dataRetirada(dataRetirada), dataPrevistaDevolucao(dataPrevistaDevolucao), dataDevolucao(dataDevolucao), status(status), itensEmprestimo(itensEmprestimo){}
 
 int Emprestimo::getCodigo() const{ return codigo;}
-Usuario Emprestimo::getUsuario() const{ return usuario; }
+Usuario* Emprestimo::getUsuario() const{ return usuario; }
 Data Emprestimo::getDataRetirada() const{ return dataRetirada; }
 Data Emprestimo::getDataPrevistaDevolucao() const{ return dataPrevistaDevolucao; }
 Data Emprestimo::getDataDevolucao() const{ return dataDevolucao; }
 StatusEmprestimo Emprestimo::getStatus() const{ return status; }
 vector<ItemEmprestimo> Emprestimo::getItensEmprestimo () const{  return itensEmprestimo;}
 void Emprestimo::setCodigo(const int codigo){ this->codigo = codigo; }
-void Emprestimo::setUsuario(const Usuario usuario){ this->usuario = usuario; }
+void Emprestimo::setUsuario(Usuario* usuario){  this->usuario = usuario; }
 void Emprestimo::setDataRetirada(const Data dataRetirada){ this->dataRetirada = dataRetirada; }
 void Emprestimo::setDataPrevistaDevolucao(const Data dataPrevistaDevolucao){
     this->dataPrevistaDevolucao = dataPrevistaDevolucao;

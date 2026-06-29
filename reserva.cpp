@@ -6,25 +6,25 @@ using std::vector;
 using std::cout;
 using std::endl;
 
-Reserva::Reserva(int codigo, Data& dataReserva, Usuario& usuario, vector<ItemReserva> itensReserva) : codigo(codigo), dataReserva(dataReserva), usuario(usuario), itensReserva(itensReserva){}
+Reserva::Reserva(int codigo, Data& dataReserva, Usuario* usuario, vector<ItemReserva> itensReserva) 
+    : codigo(codigo), dataReserva(dataReserva), usuario(usuario), itensReserva(itensReserva){}
 
 int Reserva::getCodigo() const{ return codigo; }
 Data Reserva::getDataReserva() const{ return dataReserva; }
 const vector<ItemReserva>& Reserva::getItensReserva() const{ return itensReserva;}
 vector<ItemReserva>& Reserva::getItensReserva(){ return itensReserva; }
-Usuario Reserva::getUsuario() const{ return usuario; }
+Usuario* Reserva::getUsuario() const{ return usuario; } 
 void Reserva::setCodigo(const int codigo){ this->codigo = codigo; }
 void Reserva::setDataReserva(const Data dataReserva){ this->dataReserva = dataReserva;}
-void Reserva::setItensReserva(const vector<ItemReserva>& itensReserva){
-    this->itensReserva = itensReserva; }
-void Reserva::setUsuario(const Usuario& usuario){ 
-    this->usuario = usuario;
+void Reserva::setItensReserva(const vector<ItemReserva>& itensReserva){ this->itensReserva = itensReserva; }
+
+void Reserva::setUsuario(Usuario* usuario){
 }
 
 void Reserva::exibe() const{
     cout << "Codigo: " << codigo << 
          "\nUsuario: ";
-         usuario.exibe();
+         usuario->exibe();
     cout << "\nData da reserva: ";
          dataReserva.exibe();
 

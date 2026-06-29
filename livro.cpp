@@ -79,8 +79,7 @@ void Livro::criarExemplares(int numero){
 
 ExemplarLivro& Livro::getExemplarDisponivel(){
     if(!estaDisponivel()){
-        cout << "Nenhum exemplar disponivel" << endl;
-        return exemplares[0];
+        throw RegraNegocioException("Nao ha exemplares disponiveis para este livro."); // Lança exceção direto!
     }
     
     for(size_t i = 0; i < exemplares.size(); i++){
@@ -90,7 +89,6 @@ ExemplarLivro& Livro::getExemplarDisponivel(){
     }
     throw RegraNegocioException("Nao ha exemplares disponiveis para este livro.");
 }
-
 void Livro::exibe() const{
     cout << "Codigo: " << codigo << endl
          << "Titulo: " << titulo << endl

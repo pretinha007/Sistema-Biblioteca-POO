@@ -1,5 +1,5 @@
-#ifndef ALUNO_H
-#define ALUNO_H
+#ifndef PROFESSOR_H
+#define PROFESSOR_H
 #include "usuario.h"
 
 class Professor : public Usuario{

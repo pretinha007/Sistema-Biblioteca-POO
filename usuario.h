@@ -7,7 +7,8 @@ using std::string;
 class Usuario{
     public:
         Usuario(int codigo, string nome, StatusUsuario status);
-
+        virtual ~Usuario() = default;
+        
         int getCodigo() const;
         string getNome() const;
         StatusUsuario getStatus() const;

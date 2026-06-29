@@ -96,7 +96,7 @@ void GerenciadorDeEmprestimos::criarReserva(){
     vector<ItemReserva> itens;
     itens.push_back(item);
 
-    Reserva reserva(repoReservas.listar().size() + 1, dataInicio, *usuario, itens);
+    Reserva reserva(repoReservas.listar().size() + 1, dataInicio, usuario, itens);
     repoReservas.adicionar(reserva);
 
     cout << "Reserva efetuada!\n";
@@ -172,7 +172,7 @@ void GerenciadorDeEmprestimos::criarEmprestimo(){
     vector<ItemEmprestimo> itens;
     itens.push_back(item);
 
-    Emprestimo emprestimo(repoEmprestimos.listar().size() + 1, *usuario, data, data + 20, Data(), StatusEmprestimo::EMPRESTADO, itens);
+    Emprestimo emprestimo(repoEmprestimos.listar().size() + 1, usuario, data, data + 20, Data(), StatusEmprestimo::EMPRESTADO, itens);
     repoEmprestimos.adicionar(emprestimo);
 
     cout << "Emprestimo efetuado!\n";
@@ -189,7 +189,7 @@ void GerenciadorDeEmprestimos::criarEmprestimoAPartirDeReserva(Reserva& reserva)
         itensEmprestimo.push_back(item);
     }
 
-    reserva.getUsuario().setStatus(StatusUsuario::EM_DEBITO);
+    reserva.getUsuario()->setStatus(StatusUsuario::EM_DEBITO); 
 
     Emprestimo emprestimo(reserva.getCodigo(), reserva.getUsuario(), reserva.getDataReserva(), reserva.getDataReserva() + 20, Data(), StatusEmprestimo::EMPRESTADO, itensEmprestimo);
     repoEmprestimos.adicionar(emprestimo);
@@ -221,8 +221,7 @@ bool GerenciadorDeEmprestimos::livroDisponivelNoPeriodo(Livro& livro, Data& data
 void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoLivro(){
     string nomeLivro;
     cout << "Nome do livro: ";
-    cin.ignore();
-    getline(cin, nomeLivro);
+    cin >> nomeLivro;
 
     Livro* livro = nullptr;
     vector<Livro>& livros = repoLivros.listar();
@@ -278,8 +277,7 @@ void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoLivro(){
 void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoUsuario(){
     string nomeUsuario;
     cout << "Nome do usuario: ";
-    cin.ignore();
-    getline(cin, nomeUsuario);
+    cin >> nomeUsuario;
 
     Usuario* usuario = nullptr;
     vector<Usuario>& usuarios = repoUsuarios.listar();
@@ -299,7 +297,7 @@ void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoUsuario(){
     cout << "Emprestimos:\n";
     vector<Emprestimo>& emprestimos = repoEmprestimos.listar();
     for(size_t i = 0; i < emprestimos.size(); i++){
-        if(emprestimos[i].getUsuario().getCodigo() == usuario->getCodigo()){
+        if(emprestimos[i].getUsuario()->getCodigo() == usuario->getCodigo()){
             emprestimos[i].exibe();
             encontrou = true;
         }
@@ -308,7 +306,7 @@ void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoUsuario(){
     cout << "Reservas:\n";
     vector<Reserva>& reservas = repoReservas.listar();
     for(size_t i = 0; i < reservas.size(); i++){
-        if(reservas[i].getUsuario().getCodigo() == usuario->getCodigo()){
+        if(reservas[i].getUsuario()->getCodigo() == usuario->getCodigo()){
             reservas[i].exibe();
             encontrou = true;
         }

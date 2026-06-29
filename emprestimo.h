@@ -9,10 +9,10 @@ using std::vector;
 
 class Emprestimo{
     public:
-        Emprestimo(int codigo, Usuario usuario, Data dataDeRetirada, Data dataPrevistaDevolucao, Data dataDevolucao, StatusEmprestimo status, vector<ItemEmprestimo>& itensEmprestimo);
+        Emprestimo(int codigo, Usuario* usuario, Data dataDeRetirada, Data dataPrevistaDevolucao, Data dataDevolucao, StatusEmprestimo status, vector<ItemEmprestimo>& itensEmprestimo);
 
         int getCodigo() const;
-        Usuario getUsuario() const;
+        Usuario* getUsuario() const;
         Data getDataRetirada() const;
         Data getDataPrevistaDevolucao() const;
         Data getDataDevolucao() const;
@@ -20,7 +20,7 @@ class Emprestimo{
         vector<ItemEmprestimo> getItensEmprestimo () const;
 
         void setCodigo(const int codigo);
-        void setUsuario(const Usuario usuario);
+        void setUsuario(Usuario* usuario);
         void setDataRetirada(const Data dataRetirada);
         void setDataPrevistaDevolucao(const Data dataPrevistaDevolucao);
         void setDataDevolucao(const Data dataDevolucao);
@@ -31,7 +31,7 @@ class Emprestimo{
 
     private:
         int codigo;
-        Usuario usuario;
+        Usuario* usuario;
         Data dataRetirada;
         Data dataPrevistaDevolucao;
         Data dataDevolucao;

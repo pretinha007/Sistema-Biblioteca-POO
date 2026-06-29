@@ -8,23 +8,23 @@ using std::string;
 
 class ItemReserva {
     public:
-        ItemReserva(int numltem, Data dataRetirada, Livro& livro, ExemplarLivro& exemplar);
+        ItemReserva(int numItem, Data dataRetirada, Livro& livro, ExemplarLivro& exemplar); // CORRIGIDO
 
-        int getNumltem() const;
+        int getNumItem() const; 
         Data getDataRetirada() const;
         ExemplarLivro& getExemplarLivro();
         ExemplarLivro getExemplarLivro() const;
         Livro getLivro() const;
 
-        void setNumltem(const int numltem);
+        void setNumItem(const int numItem); 
         void setDataRetirada(const Data dataRetirada);
         void setExemplarLivro(const ExemplarLivro& exemplar);
-        void setLivro(const Livro&livro);
+        void setLivro(const Livro& livro);
 
         void exibe() const;
 
     private:
-        int numltem;
+        int numItem;
         Data dataRetirada;
         Livro livro;
         ExemplarLivro exemplar;

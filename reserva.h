@@ -8,25 +8,25 @@ using std::vector;
 
 class Reserva{
     public:
-        Reserva(int codigo, Data& dataReserva, Usuario& usuario, vector<ItemReserva> itensReserva);
+        Reserva(int codigo, Data& dataReserva, Usuario* usuario, vector<ItemReserva> itensReserva);
 
         int getCodigo() const;
         Data getDataReserva() const;
         vector<ItemReserva>& getItensReserva();
         const vector<ItemReserva>& getItensReserva() const;
-        Usuario getUsuario() const;
+        Usuario* getUsuario() const;
 
         void setCodigo(const int codigo);
         void setDataReserva(const Data dataReserva);
         void setItensReserva(const vector<ItemReserva>& itensReserva);
-        void setUsuario(const Usuario& usuario);
+        void setUsuario(Usuario* usuario);
 
         void exibe() const;
 
     private:
         int codigo;
         Data dataReserva;
-        Usuario usuario;
+        Usuario* usuario;
         vector <ItemReserva> itensReserva;
 };
 
