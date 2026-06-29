@@ -18,8 +18,8 @@ class Reserva{
 
         void setCodigo(const int codigo);
         void setDataReserva(const Data dataReserva);
-        vector<ItemReserva> setItensReserva(const vector<ItemReserva>& itensReserva);
-        Usuario setUsuario(const Usuario& usuario);
+        void setItensReserva(const vector<ItemReserva>& itensReserva);
+        void setUsuario(const Usuario& usuario);
 
         void exibe() const;
 

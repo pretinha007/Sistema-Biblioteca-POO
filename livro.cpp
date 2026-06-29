@@ -1,4 +1,5 @@
 #include "livro.h"
+#include "excecoes.h"
 #include "statusemprestimo.h"
 #include "exemplarlivro.h"
 #include <iostream>
@@ -33,65 +34,27 @@ Livro::Livro(
 
 Livro::Livro(){}
 
-int Livro::getCodigo() const{
-    return codigo;
-}
-
-string Livro::getTitulo() const{
-    return titulo;
-}
-
-int Livro::getEdicao() const{
-    return edicao;
-}
-
-float Livro::getPreco() const{
-    return preco;
-}
-
-Editora Livro::getEditora() const{
-    return editora;
-}
-
-int Livro::getAnoPublicacao() const{
-    return anoPublicacao;
-}
-
-int Livro::getQuantidadeDeExemplares() const{
-    return exemplares.size();
-}
-
+int Livro::getCodigo() const{ return codigo; }
+string Livro::getTitulo() const{ return titulo; }
+int Livro::getEdicao() const{ return edicao; }
+float Livro::getPreco() const{ return preco; }
+Editora Livro::getEditora() const{ return editora; }
+int Livro::getAnoPublicacao() const{ return anoPublicacao;}
+int Livro::getQuantidadeDeExemplares() const{ return exemplares.size(); }
 int Livro::getNroDiasPermitidoEmprestimo() const{
-    return nroDiasPermitidoEmprestimo;
-}
-
-vector<Autor> Livro::getAutores() const{
-    return autores;
-}
-
-int Livro::getNroPaginas() const{
-    return nroPaginas;
-}
-
-void Livro::setCodigo(const int codigo){
-    this->codigo = codigo;
-}
-
+    return nroDiasPermitidoEmprestimo; }
+vector<Autor> Livro::getAutores() const{ return autores; }
+int Livro::getNroPaginas() const{ return nroPaginas; }
+void Livro::setCodigo(const int codigo){ this->codigo = codigo; }
 void Livro::setTitulo(const string titulo){
-    this->titulo = titulo;
-}
-
-void Livro::setEdicao(const int edicao){
-    this->edicao = edicao;
-}
-
+    this->titulo = titulo; }
+void Livro::setEdicao(const int edicao){ this->edicao = edicao;}
 void Livro::setPreco(const float preco){ this->preco = preco; }
 void Livro::setEditora(const Editora& editora){ this->editora = editora; }
 void Livro::setAnoPublicacao(const int anoPublicacao){ this->anoPublicacao = anoPublicacao; }
 void Livro::setQuantidadeDeExemplares(){ this->quantidadeDeExemplares = exemplares.size();}
 void Livro::setNroDiasPermitidoEmprestimo(const int nroDiasPermitidoEmprestimo){
-    this->nroDiasPermitidoEmprestimo = nroDiasPermitidoEmprestimo;
-}
+    this->nroDiasPermitidoEmprestimo = nroDiasPermitidoEmprestimo; }
 void Livro::setAutores(const vector<Autor>& autores){ this->autores = autores;}
 void Livro::setNroPaginas(const int nroPaginas){ this->nroPaginas = nroPaginas; }
 
@@ -125,6 +88,7 @@ ExemplarLivro& Livro::getExemplarDisponivel(){
             return exemplares[i];
         }
     }
+    throw RegraNegocioException("Nao ha exemplares disponiveis para este livro.");
 }
 
 void Livro::exibe() const{

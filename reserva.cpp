@@ -15,10 +15,11 @@ vector<ItemReserva>& Reserva::getItensReserva(){ return itensReserva; }
 Usuario Reserva::getUsuario() const{ return usuario; }
 void Reserva::setCodigo(const int codigo){ this->codigo = codigo; }
 void Reserva::setDataReserva(const Data dataReserva){ this->dataReserva = dataReserva;}
-vector<ItemReserva> Reserva::setItensReserva(const vector<ItemReserva>& itensReserva){
-    this->itensReserva = itensReserva;
+void Reserva::setItensReserva(const vector<ItemReserva>& itensReserva){
+    this->itensReserva = itensReserva; }
+void Reserva::setUsuario(const Usuario& usuario){ 
+    this->usuario = usuario;
 }
-Usuario Reserva::setUsuario(const Usuario& usuario){ this->usuario = usuario;}
 
 void Reserva::exibe() const{
     cout << "Codigo: " << codigo << 

@@ -16,6 +16,7 @@ using std::vector;
 using std::cout;
 using std::endl;
 using std::cin;
+using std::getline;
 
 GerenciadorDeEmprestimos::GerenciadorDeEmprestimos(Repositorio<Emprestimo>& repoEmprestimos, Repositorio<Reserva>& repoReservas, Repositorio<Usuario>& repoUsuarios, Repositorio<Livro>& repoLivros) : repoEmprestimos(repoEmprestimos), repoReservas(repoReservas), repoUsuarios(repoUsuarios), repoLivros(repoLivros){}
 
@@ -29,7 +30,8 @@ void GerenciadorDeEmprestimos::setReservas(Repositorio<Reserva>& repoReservas){ 
 void GerenciadorDeEmprestimos::criarReserva(){
     string nomeUsuario;
     cout << "Nome do usuario: ";
-    cin >> nomeUsuario;
+    cin.ignore();
+    getline(cin, nomeUsuario);
 
     Usuario* usuario = nullptr;
     vector<Usuario>& usuarios = repoUsuarios.listar();
@@ -52,7 +54,8 @@ void GerenciadorDeEmprestimos::criarReserva(){
 
     string nomeLivro;
     cout << "Nome do livro: ";
-    cin >> nomeLivro;
+    cin.ignore();
+    getline(cin, nomeLivro);
 
     Livro* livro = nullptr;
     vector<Livro>& livros = repoLivros.listar();
@@ -102,7 +105,8 @@ void GerenciadorDeEmprestimos::criarReserva(){
 void GerenciadorDeEmprestimos::criarEmprestimo(){
     string nomeUsuario;
     cout << "Nome do usuario: ";
-    cin >> nomeUsuario;
+    cin.ignore();
+    getline(cin, nomeUsuario);
 
     Usuario* usuario = nullptr;
     vector<Usuario>& usuarios = repoUsuarios.listar();
@@ -135,7 +139,8 @@ void GerenciadorDeEmprestimos::criarEmprestimo(){
 
     string nomeLivro;
     cout << "Nome do livro: ";
-    cin >> nomeLivro;
+    cin.ignore();
+    getline(cin, nomeLivro);
 
     Livro* livro = nullptr;
     vector<Livro>& livros = repoLivros.listar();
@@ -216,7 +221,8 @@ bool GerenciadorDeEmprestimos::livroDisponivelNoPeriodo(Livro& livro, Data& data
 void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoLivro(){
     string nomeLivro;
     cout << "Nome do livro: ";
-    cin >> nomeLivro;
+    cin.ignore();
+    getline(cin, nomeLivro);
 
     Livro* livro = nullptr;
     vector<Livro>& livros = repoLivros.listar();
@@ -272,7 +278,8 @@ void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoLivro(){
 void GerenciadorDeEmprestimos::listarEmprestimosEReservasDoUsuario(){
     string nomeUsuario;
     cout << "Nome do usuario: ";
-    cin >> nomeUsuario;
+    cin.ignore();
+    getline(cin, nomeUsuario);
 
     Usuario* usuario = nullptr;
     vector<Usuario>& usuarios = repoUsuarios.listar();

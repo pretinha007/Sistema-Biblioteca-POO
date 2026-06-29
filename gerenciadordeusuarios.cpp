@@ -6,6 +6,7 @@
 using std::cin;
 using std::cout;
 using std::endl;
+using std::getline;
 
 GerenciadorDeUsuarios::GerenciadorDeUsuarios(Repositorio<Usuario>& repoUsuarios) : repoUsuarios(repoUsuarios){}
 
@@ -17,7 +18,8 @@ void GerenciadorDeUsuarios::setRepoUsuarios(const Repositorio<Usuario>& repoUsua
 void GerenciadorDeUsuarios::cadastrarUsuario(){
     string nome;
     cout << "Nome do usuario: " << endl;
-    cin >> nome;
+    cin.ignore(); 
+    getline(cin, nome);
 
     vector<Usuario>& usuarios = repoUsuarios.listar();
     for(size_t i = 0; i < usuarios.size(); i++){
@@ -46,7 +48,8 @@ void GerenciadorDeUsuarios::editarUsuario(){
 
     string novoNome;
     cout << "Novo nome: ";
-    cin >> novoNome;
+    cin.ignore(); 
+    getline(cin, novoNome);
     usuario->setNome(novoNome);
     cout << "Usuario atualizado!" << endl;
 }

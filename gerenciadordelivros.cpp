@@ -11,6 +11,7 @@ using std::vector;
 using std::cout;
 using std::cin;
 using std::endl;
+using std:: getline;
 
 GerenciadorDeLivros::GerenciadorDeLivros(Repositorio<Livro>& repoLivros, Repositorio<Editora>& repoEditoras, Repositorio<Autor>& repoAutores) : repoLivros(repoLivros), repoEditoras(repoEditoras), repoAutores(repoAutores){}
 
@@ -24,7 +25,8 @@ void GerenciadorDeLivros::setRepoAutores(Repositorio<Autor>& repoAutores){ this-
 void GerenciadorDeLivros::cadastrarLivro(){
     string titulo;
     cout << "Titulo do livro: " << endl;
-    cin >> titulo;
+    cin.ignore();
+    getline(cin, titulo);
 
     vector<Livro>& livros = repoLivros.listar();
     for(size_t i = 0; i < livros.size(); i++){
@@ -128,15 +130,19 @@ void GerenciadorDeLivros::cadastrarEditora(){
     string rua, bairro, cidade, estado, cep;
     int numero;
     cout << "Rua: " << endl;
-    cin >> rua;
+    cin.ignore();
+    getline(cin, rua);
     cout << "Numero: " << endl;
     cin >> numero;
     cout << "Bairro: " << endl;
-    cin >> bairro;
+    cin.ignore();
+    getline(cin, bairro);
     cout << "Cidade: " << endl;
-    cin >> cidade;
+    cin.ignore();
+    getline(cin, cidade);
     cout << "Estado: " << endl;
-    cin >> estado;
+    cin.ignore();
+    getline(cin, estado);
     cout << "Cep: " << endl;
     cin >> cep;
 
@@ -150,7 +156,8 @@ void GerenciadorDeLivros::cadastrarEditora(){
 void GerenciadorDeLivros::cadastrarAutor(){
     string nome;
     cout << "Nome do autor: ";
-    cin >> nome;
+    cin.ignore();
+    getline(cin, nome);
 
     vector<Autor>& autores = repoAutores.listar();
     for(size_t i = 0; i < autores.size(); i++){
@@ -200,7 +207,8 @@ void GerenciadorDeLivros::editarLivro(){
             case 1: {
                 string titulo;
                 cout << "Titulo: ";
-                cin >> titulo;
+                cin.ignore();
+                getline(cin, titulo);
                 livro->setTitulo(titulo);
                 break;
             }
@@ -275,7 +283,8 @@ void GerenciadorDeLivros::editarEditora(){
 
     string novoNome;
     cout << "Novo nome: " << endl;
-    cin >> novoNome;
+    cin.ignore();
+    getline(cin, novoNome);
     editora->setNome(novoNome);
 
     char editarEndereco;
@@ -286,17 +295,19 @@ void GerenciadorDeLivros::editarEditora(){
         string rua, bairro, cidade, estado, cep;
         int numero;
         cout << "Rua: " << endl;    
-        cin >> rua;
+        cin.ignore();
+        getline(cin, rua);
         cout << "Numero: " << endl; 
         cin >> numero;
         cout << "Bairro: " << endl; 
-        cin >> bairro;
+        cin.ignore();
+        getline(cin, bairro);
         cout << "Cidade: " << endl; 
-        cin >> cidade;
+        getline(cin, cidade);
         cout << "Estado: " << endl; 
-        cin >> estado;
+        getline(cin, estado);
         cout << "Cep: " << endl;    
-        cin >> cep;
+        getline(cin, cep);
 
         Endereco novoEndereco(rua, numero, bairro, cidade, estado, cep);
         editora->setEndereco(novoEndereco);
@@ -318,7 +329,8 @@ void GerenciadorDeLivros::editarAutor(){
 
     string novoNome;
     cout << "Novo nome: ";
-    cin >> novoNome;
+    cin.ignore();
+    getline(cin, novoNome);
     autor->setNome(novoNome);
     cout << "Autor atualizado!\n";
 }
